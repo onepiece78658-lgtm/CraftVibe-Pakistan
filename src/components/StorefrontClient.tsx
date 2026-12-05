@@ -5,12 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  CheckCircle2,
   Clock,
+  Headphones,
   Layers,
   Mail,
   MapPin,
   Phone,
+  SearchCheck,
   ShieldCheck,
+  ShoppingBag,
   Sparkles,
   Store,
   Target,
@@ -24,6 +28,7 @@ import CartDrawer, { CartItem } from "@/components/CartDrawer";
 import ContactForm from "@/components/ContactForm";
 import {
   CATEGORIES,
+  formatPKR,
   HERO_WORKSPACE_IMAGE,
   Product,
   ProductCategory,
@@ -37,6 +42,7 @@ export default function StorefrontClient() {
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [toastProduct, setToastProduct] = useState<string | null>(null);
 
   const flagshipSeoProduct =
     PRODUCTS.find((p) => p.isFlagshipSeo) ?? PRODUCTS[0];
@@ -48,7 +54,7 @@ export default function StorefrontClient() {
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  const handleAddToCart = (product: Product, quantity = 1) => {
+  const handleAddToCart = (product: Product, quantity = 1, openDrawer = false) => {
     setCartItems((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
@@ -60,7 +66,17 @@ export default function StorefrontClient() {
       }
       return [...prev, { product, quantity }];
     });
-    setIsCartOpen(true);
+
+    if (openDrawer) {
+      setIsCartOpen(true);
+    } else {
+      setToastProduct(product.name);
+      setTimeout(() => {
+        setToastProduct((current) =>
+          current === product.name ? null : current
+        );
+      }, 3000);
+    }
   };
 
   const handleUpdateQuantity = (productId: string, delta: number) => {
@@ -97,24 +113,27 @@ export default function StorefrontClient() {
         {/* Hero Section */}
         <section
           id="home"
-          className="relative overflow-hidden border-b border-slate-200/70 bg-white"
+          className="relative -mt-16 overflow-hidden border-b border-slate-200/70 bg-white pt-24"
         >
           {/* Subtle Modern Ambient Background */}
           <div className="bg-dot-grid pointer-events-none absolute inset-0 opacity-45" />
-          <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-indigo-100/70 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-0 h-[340px] w-[340px] rounded-full bg-sky-100/60 blur-3xl" />
+          <div className="pointer-events-none absolute -top-24 right-0 h-[460px] w-[460px] rounded-full bg-indigo-100/70 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-0 h-[360px] w-[360px] rounded-full bg-sky-100/60 blur-3xl" />
 
-          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:px-8">
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-8">
             {/* Left Column */}
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs backdrop-blur-xs">
-                <span className="h-2 w-2 rounded-full bg-indigo-600" />
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-600" />
+                </span>
                 Academic E-Commerce Demo • Fall 2026
               </span>
 
-              <h1 className="mt-6 text-4xl font-extrabold tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+              <h1 className="mt-6 text-4xl font-extrabold tracking-[-0.035em] text-slate-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
                 Smart Lifestyle &amp; Workspace Essentials{" "}
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 bg-clip-text text-transparent">
                   Delivered Across Pakistan
                 </span>
               </h1>
@@ -128,7 +147,7 @@ export default function StorefrontClient() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#products"
-                  className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-slate-900/10 transition-all hover:-translate-y-0.5 hover:bg-indigo-600"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition-all hover:-translate-y-0.5 hover:bg-indigo-600"
                 >
                   Explore Products
                   <ArrowRight className="h-4 w-4" />
@@ -182,11 +201,11 @@ export default function StorefrontClient() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent" />
                 </div>
 
                 {/* Top Floating Status Pill */}
-                <div className="absolute right-6 top-6 hidden items-center gap-2 rounded-full border border-white/30 bg-slate-900/75 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md sm:inline-flex">
+                <div className="absolute right-6 top-6 hidden items-center gap-2 rounded-full border border-white/25 bg-slate-950/75 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md sm:inline-flex">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   B2C Direct Storefront • PK
                 </div>
@@ -208,6 +227,28 @@ export default function StorefrontClient() {
               </div>
             </div>
           </div>
+
+          {/* Capability Strip */}
+          <div className="relative border-t border-slate-100 bg-slate-50/70">
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 text-xs font-semibold text-slate-600 sm:px-6 lg:px-8">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-indigo-600" />
+                Cash on Delivery Across Pakistan
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-indigo-600" />
+                JazzCash, Easypaisa &amp; Bank Transfer
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-indigo-600" />
+                Curated for Students &amp; Remote Teams
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-indigo-600" />
+                SEO-Ready Next.js App Router
+              </span>
+            </div>
+          </div>
         </section>
 
         {/* About Us & Business Overview (Bento Grid) */}
@@ -220,7 +261,7 @@ export default function StorefrontClient() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
                 About CraftVibe Pakistan
               </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-slate-900 sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-slate-900 sm:text-4xl">
                 Built for Modern Pakistani Workspaces
               </h2>
             </div>
@@ -232,7 +273,7 @@ export default function StorefrontClient() {
 
           {/* Bento Row 1: 3 Feature Cards */}
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-950/5">
+            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5">
               <div className="flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
                   <Target className="h-5 w-5" />
@@ -251,7 +292,7 @@ export default function StorefrontClient() {
               </p>
             </div>
 
-            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-950/5">
+            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5">
               <div className="flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
                   <Store className="h-5 w-5" />
@@ -270,7 +311,7 @@ export default function StorefrontClient() {
               </p>
             </div>
 
-            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-950/5">
+            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5">
               <div className="flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
                   <ShieldCheck className="h-5 w-5" />
@@ -301,7 +342,7 @@ export default function StorefrontClient() {
                 Who We Serve Across Pakistan
               </h3>
               <dl className="mt-5 space-y-3.5 text-sm">
-                <div className="rounded-2xl bg-slate-50 p-3.5">
+                <div className="rounded-2xl bg-slate-50 p-4">
                   <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
                     Target Audience
                   </dt>
@@ -310,7 +351,7 @@ export default function StorefrontClient() {
                     early-career tech professionals.
                   </dd>
                 </div>
-                <div className="rounded-2xl bg-slate-50 p-3.5">
+                <div className="rounded-2xl bg-slate-50 p-4">
                   <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
                     Reach &amp; Preferences
                   </dt>
@@ -322,8 +363,8 @@ export default function StorefrontClient() {
               </dl>
             </div>
 
-            <div className="relative overflow-hidden rounded-3xl bg-slate-900 p-7 text-white shadow-xl lg:col-span-7">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
+            <div className="relative overflow-hidden rounded-3xl bg-slate-950 p-7 text-white shadow-2xl lg:col-span-7">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-indigo-500/25 blur-3xl" />
               <div className="relative">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-300 ring-1 ring-inset ring-indigo-400/30">
                   Component 2 • Selected E-Commerce Model
@@ -338,7 +379,7 @@ export default function StorefrontClient() {
                 </p>
 
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
                       Revenue Model
                     </p>
@@ -347,7 +388,7 @@ export default function StorefrontClient() {
                       5,000.
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                       Payments
                     </p>
@@ -355,7 +396,7 @@ export default function StorefrontClient() {
                       COD, JazzCash, Easypaisa &amp; Bank Transfer.
                     </p>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
                       Delivery
                     </p>
@@ -375,13 +416,61 @@ export default function StorefrontClient() {
           className="border-y border-slate-200/80 bg-white py-20"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            {/* Dark Flagship SEO Spotlight Banner */}
+            <div className="mb-14 overflow-hidden rounded-[2rem] bg-slate-950 text-white shadow-2xl">
+              <div className="grid grid-cols-1 items-center gap-8 p-6 sm:p-10 lg:grid-cols-12">
+                <div className="lg:col-span-7">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-300 ring-1 ring-inset ring-indigo-400/30">
+                    <Headphones className="h-3.5 w-3.5" />
+                    Flagship SEO Product Spotlight
+                  </span>
+                  <h2 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    {flagshipSeoProduct.name}
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+                    {flagshipSeoProduct.fullDescription}
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setActiveProduct(flagshipSeoProduct)}
+                      className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-xs font-semibold text-white shadow-sm transition-all hover:bg-indigo-500"
+                    >
+                      <SearchCheck className="h-4 w-4" />
+                      Inspect SEO &amp; Specs
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleAddToCart(flagshipSeoProduct, 1, true)
+                      }
+                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-xs font-semibold text-white backdrop-blur-xs transition-all hover:bg-white/20"
+                    >
+                      <ShoppingBag className="h-4 w-4" />
+                      Buy Now — {formatPKR(flagshipSeoProduct.price)}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-slate-900 lg:col-span-5">
+                  <Image
+                    src={flagshipSeoProduct.image}
+                    alt={flagshipSeoProduct.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
                   <Layers className="h-3.5 w-3.5" />
                   Curated Catalog
                 </span>
-                <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-slate-900 sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-slate-900 sm:text-4xl">
                   Workspace &amp; Lifestyle Essentials
                 </h2>
               </div>
@@ -421,7 +510,7 @@ export default function StorefrontClient() {
                   key={product.id}
                   product={product}
                   onViewDetails={(p) => setActiveProduct(p)}
-                  onAddToCart={(p) => handleAddToCart(p, 1)}
+                  onAddToCart={(p) => handleAddToCart(p, 1, false)}
                 />
               ))}
             </div>
@@ -439,7 +528,7 @@ export default function StorefrontClient() {
               <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
                 Contact Us
               </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-slate-900">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.025em] text-slate-900">
                 Get in Touch with CraftVibe PK
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -515,48 +604,75 @@ export default function StorefrontClient() {
         </section>
       </main>
 
-      {/* Footer */}
+      {/* Modern Minimal Footer */}
       <footer className="border-t border-slate-200/80 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5 font-semibold text-slate-900">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
-              <Sparkles className="h-3.5 w-3.5" />
-            </span>
-            <span>
-              CraftVibe Pakistan — MGT-513 E-Commerce Project (University of
-              Gujrat • Ms. Hina Durrani)
-            </span>
-          </div>
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
+                <Sparkles className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-slate-900">
+                  CraftVibe Pakistan
+                </p>
+                <p className="text-xs text-slate-500">
+                  MGT-513 E-Commerce Project • University of Gujrat (Ms. Hina
+                  Durrani)
+                </p>
+              </div>
+            </div>
 
-          <nav className="flex flex-wrap items-center gap-6 font-medium">
-            <Link href="/#home" className="hover:text-indigo-600">
-              Home
-            </Link>
-            <Link href="/#about" className="hover:text-indigo-600">
-              About Us
-            </Link>
-            <Link href="/#products" className="hover:text-indigo-600">
-              Products
-            </Link>
-            <Link
-              href={`/products/${flagshipSeoProduct.slug}`}
-              className="hover:text-indigo-600"
-            >
-              SEO Product Page
-            </Link>
-            <Link href="/#contact" className="hover:text-indigo-600">
-              Contact
-            </Link>
-          </nav>
+            <nav className="flex flex-wrap items-center gap-6 text-xs font-semibold text-slate-600">
+              <Link href="/#home" className="hover:text-indigo-600">
+                Home
+              </Link>
+              <Link href="/#about" className="hover:text-indigo-600">
+                About Us
+              </Link>
+              <Link href="/#products" className="hover:text-indigo-600">
+                Products
+              </Link>
+              <Link
+                href={`/products/${flagshipSeoProduct.slug}`}
+                className="hover:text-indigo-600"
+              >
+                SEO Product Page
+              </Link>
+              <Link href="/#contact" className="hover:text-indigo-600">
+                Contact
+              </Link>
+            </nav>
+          </div>
         </div>
       </footer>
+
+      {/* Floating Cart Toast */}
+      {toastProduct && (
+        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full border border-slate-800 bg-slate-900/95 px-4 py-2.5 text-xs font-medium text-white shadow-2xl backdrop-blur-md">
+          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+          <span className="max-w-[200px] truncate">
+            Added <strong>{toastProduct}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setToastProduct(null);
+              setIsCartOpen(true);
+            }}
+            className="rounded-full bg-indigo-600 px-3 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-indigo-500"
+          >
+            View Cart
+          </button>
+        </div>
+      )}
 
       {/* Modals & Drawers */}
       <ProductModal
         key={activeProduct?.id ?? "closed"}
         product={activeProduct}
         onClose={() => setActiveProduct(null)}
-        onAddToCart={handleAddToCart}
+        onAddToCart={(p, q) => handleAddToCart(p, q, true)}
       />
 
       <CartDrawer
