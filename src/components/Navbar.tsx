@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, SearchCheck, ShoppingBag, Sparkles, X } from "lucide-react";
+import { Menu, SearchCheck, ShoppingBag, X } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 interface NavbarProps {
   cartCount: number;
@@ -32,8 +33,8 @@ export default function Navbar({
           href="/#home"
           className="group flex items-center gap-2.5 focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/25 transition-transform duration-200 group-hover:scale-105">
-            <Sparkles className="h-4 w-4" />
+          <span className="transition-transform duration-200 group-hover:scale-105">
+            <BrandLogo />
           </span>
           <span className="flex items-center gap-1.5 text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
             CraftVibe

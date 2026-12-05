@@ -15,13 +15,13 @@ import {
   SearchCheck,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Store,
   Target,
   Truck,
   Users,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import BrandLogo from "@/components/BrandLogo";
 import ProductCard from "@/components/ProductCard";
 import ProductModal from "@/components/ProductModal";
 import CartDrawer, { CartItem } from "@/components/CartDrawer";
@@ -609,9 +609,7 @@ export default function StorefrontClient() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
-                <Sparkles className="h-4 w-4" />
-              </span>
+              <BrandLogo size="sm" />
               <div>
                 <p className="text-sm font-bold text-slate-900">
                   CraftVibe Pakistan
