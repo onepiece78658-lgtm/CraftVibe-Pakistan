@@ -225,6 +225,61 @@ export default function StorefrontClient() {
               </p>
             </div>
           </div>
+
+          {/* MGT-513 Business Opportunity & B2C Model Breakdown */}
+          <div className="mt-8 grid grid-cols-1 gap-6 rounded-2xl border border-indigo-100 bg-white p-6 shadow-xs sm:p-8 lg:grid-cols-2">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                Component 1 • Market &amp; Target Customers
+              </span>
+              <h3 className="mt-1.5 text-lg font-bold text-slate-900">
+                Who We Serve Across Pakistan
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                <li>
+                  <strong className="text-slate-900">Target Audience:</strong>{" "}
+                  University students (ages 18–25), remote freelancers, and
+                  early-career tech professionals.
+                </li>
+                <li>
+                  <strong className="text-slate-900">Key Locations:</strong>{" "}
+                  Gujrat, Lahore, Islamabad, Rawalpindi, Karachi, and major
+                  tier-2 cities via nationwide courier.
+                </li>
+                <li>
+                  <strong className="text-slate-900">Buying Preferences:</strong>{" "}
+                  Transparent PKR pricing, verified product specs, and low-risk
+                  Cash on Delivery.
+                </li>
+              </ul>
+            </div>
+
+            <div className="border-t border-slate-100 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                Component 2 • Business &amp; Revenue Model
+              </span>
+              <h3 className="mt-1.5 text-lg font-bold text-slate-900">
+                Business-to-Consumer (B2C) Model
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                <li>
+                  <strong className="text-slate-900">Parties Involved:</strong>{" "}
+                  CraftVibe Pakistan (Direct Retail Seller) &rarr; Individual
+                  Online Consumers (Buyers).
+                </li>
+                <li>
+                  <strong className="text-slate-900">Revenue Model:</strong>{" "}
+                  Direct retail product margin on curated workspace &amp; audio
+                  gear plus flat PKR 250 delivery on orders under PKR 5,000.
+                </li>
+                <li>
+                  <strong className="text-slate-900">Fulfillment Flow:</strong>{" "}
+                  Cart Checkout &rarr; COD / JazzCash / Easypaisa / Bank
+                  Transfer &rarr; 2–4 Day Courier Delivery.
+                </li>
+              </ul>
+            </div>
+          </div>
         </section>
 
         {/* Categorized Product Catalog */}
@@ -380,7 +435,10 @@ export default function StorefrontClient() {
             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
               <Sparkles className="h-4 w-4" />
             </span>
-            CraftVibe Pakistan — MGT-513 E-Commerce Academic Project
+            <span>
+              CraftVibe Pakistan — MGT-513 E-Commerce Project (University of
+              Gujrat • Ms. Hina Durrani)
+            </span>
           </div>
 
           <nav className="flex flex-wrap items-center gap-6">
