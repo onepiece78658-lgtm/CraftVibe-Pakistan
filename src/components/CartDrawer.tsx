@@ -388,7 +388,7 @@ export default function CartDrawer({
 
                 <button
                   type="submit"
-                  className="w-full rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+                  className="w-full rounded-full bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-indigo-600"
                 >
                   Place Demo Order — {formatPKR(total)}
                 </button>

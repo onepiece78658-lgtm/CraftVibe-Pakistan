@@ -15,6 +15,7 @@ import {
   Store,
   Target,
   Truck,
+  Users,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
@@ -96,69 +97,112 @@ export default function StorefrontClient() {
         {/* Hero Section */}
         <section
           id="home"
-          className="relative overflow-hidden border-b border-slate-200/80 bg-white"
+          className="relative overflow-hidden border-b border-slate-200/70 bg-white"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:px-8">
+          {/* Subtle Modern Ambient Background */}
+          <div className="bg-dot-grid pointer-events-none absolute inset-0 opacity-45" />
+          <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-indigo-100/70 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 left-0 h-[340px] w-[340px] rounded-full bg-sky-100/60 blur-3xl" />
+
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:px-8">
             {/* Left Column */}
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-700">
-                <Sparkles className="h-3.5 w-3.5" />
+            <div className="lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs backdrop-blur-xs">
+                <span className="h-2 w-2 rounded-full bg-indigo-600" />
                 Academic E-Commerce Demo • Fall 2026
               </span>
 
-              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.12]">
-                Smart Lifestyle &amp; Workspace Essentials Delivered Across
-                Pakistan
+              <h1 className="mt-6 text-4xl font-extrabold tracking-[-0.03em] text-slate-900 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.08]">
+                Smart Lifestyle &amp; Workspace Essentials{" "}
+                <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                  Delivered Across Pakistan
+                </span>
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                Curated audio gear, ergonomic desk tools, and commuter carry
+                Curated audio gear, ergonomic desk tools, and everyday carry
                 built for Pakistani university students, creators, and remote
-                professionals—backed by transparent PKR pricing and Cash on
-                Delivery.
+                professionals—with transparent PKR pricing and Cash on Delivery.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#products"
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-slate-900/10 transition-all hover:-translate-y-0.5 hover:bg-indigo-600"
                 >
                   Explore Products
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
                   href="#about"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-2xs backdrop-blur-xs transition-all hover:border-slate-300 hover:bg-slate-50"
                 >
                   Our Business Model
                 </a>
               </div>
-            </div>
 
-            {/* Right Column: Showcase Card */}
-            <div className="relative">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-xl">
-                <Image
-                  src={HERO_WORKSPACE_IMAGE}
-                  alt="Curated minimalist workspace setup by CraftVibe Pakistan"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Floating Verified Badge */}
-              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-lg backdrop-blur-xs sm:absolute sm:-bottom-5 sm:left-6 sm:right-6 sm:mt-0">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                  <Truck className="h-5 w-5" />
+              {/* Clean Stats Strip */}
+              <div className="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200/80 pt-6">
+                <div>
+                  <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+                    6 Curated
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Vetted Tech Essentials
+                  </p>
                 </div>
                 <div>
+                  <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+                    PKR 5,000+
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    Free Nationwide Shipping
+                  </p>
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold tracking-tight text-slate-900 sm:text-xl">
+                    2–4 Days
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    COD &amp; Digital Pay
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Modern Showcase Card */}
+            <div className="relative lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] border border-slate-200/90 bg-slate-100 p-2 shadow-2xl shadow-indigo-950/10">
+                <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
+                  <Image
+                    src={HERO_WORKSPACE_IMAGE}
+                    alt="Curated minimalist workspace setup by CraftVibe Pakistan"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+                </div>
+
+                {/* Top Floating Status Pill */}
+                <div className="absolute right-6 top-6 hidden items-center gap-2 rounded-full border border-white/30 bg-slate-900/75 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md sm:inline-flex">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  B2C Direct Storefront • PK
+                </div>
+              </div>
+
+              {/* Floating Glassmorphic Verified Badge */}
+              <div className="mt-4 flex items-center gap-3.5 rounded-2xl border border-white/80 bg-white/90 p-4 shadow-xl shadow-slate-900/5 backdrop-blur-xl sm:absolute sm:-bottom-6 sm:left-8 sm:right-8 sm:mt-0">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+                  <Truck className="h-5 w-5" />
+                </div>
+                <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold text-slate-900 sm:text-sm">
                     Free Nationwide Delivery Above PKR 5,000
                   </p>
-                  <p className="text-xs text-slate-500">
-                    COD &amp; Digital Payments (JazzCash / Easypaisa / Bank)
+                  <p className="truncate text-xs text-slate-500">
+                    Cash on Delivery (COD) • JazzCash • Easypaisa • Bank Transfer
                   </p>
                 </div>
               </div>
@@ -166,28 +210,38 @@ export default function StorefrontClient() {
           </div>
         </section>
 
-        {/* About Us & Business Overview Section */}
-        <section id="about" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-              About CraftVibe Pakistan
-            </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Reliable Tech &amp; Desk Gear Without Marketplace Guesswork
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              CraftVibe Pakistan bridges the gap between overpriced flagship
-              imports and unreliable local clones by offering vetted, fairly
-              priced productivity essentials.
+        {/* About Us & Business Overview (Bento Grid) */}
+        <section
+          id="about"
+          className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
+        >
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
+                About CraftVibe Pakistan
+              </span>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-slate-900 sm:text-4xl">
+                Built for Modern Pakistani Workspaces
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-slate-600">
+              Bridging the gap between overpriced flagship imports and
+              unreliable clones with vetted, fairly priced essentials.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <Target className="h-5 w-5" />
+          {/* Bento Row 1: 3 Feature Cards */}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-950/5">
+              <div className="flex items-center justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
+                  <Target className="h-5 w-5" />
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-300">
+                  01
+                </span>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-slate-900">
+              <h3 className="mt-5 text-lg font-bold text-slate-900">
                 Our Purpose
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -197,11 +251,16 @@ export default function StorefrontClient() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <Store className="h-5 w-5" />
+            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-950/5">
+              <div className="flex items-center justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
+                  <Store className="h-5 w-5" />
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-300">
+                  02
+                </span>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-slate-900">
+              <h3 className="mt-5 text-lg font-bold text-slate-900">
                 B2C Operating Approach
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -211,11 +270,16 @@ export default function StorefrontClient() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <ShieldCheck className="h-5 w-5" />
+            <div className="group rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs transition-all hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-950/5">
+              <div className="flex items-center justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <span className="font-mono text-xs font-bold text-slate-300">
+                  03
+                </span>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-slate-900">
+              <h3 className="mt-5 text-lg font-bold text-slate-900">
                 Trust &amp; Local Payments
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -226,58 +290,81 @@ export default function StorefrontClient() {
             </div>
           </div>
 
-          {/* MGT-513 Business Opportunity & B2C Model Breakdown */}
-          <div className="mt-8 grid grid-cols-1 gap-6 rounded-2xl border border-indigo-100 bg-white p-6 shadow-xs sm:p-8 lg:grid-cols-2">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                Component 1 • Market &amp; Target Customers
-              </span>
-              <h3 className="mt-1.5 text-lg font-bold text-slate-900">
+          {/* Bento Row 2: High-Contrast Asymmetric MGT-513 Breakdown */}
+          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-7 shadow-xs lg:col-span-5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+                <Users className="h-4 w-4" />
+                Component 1 • Market &amp; Customers
+              </div>
+              <h3 className="mt-2 text-xl font-bold text-slate-900">
                 Who We Serve Across Pakistan
               </h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
-                <li>
-                  <strong className="text-slate-900">Target Audience:</strong>{" "}
-                  University students (ages 18–25), remote freelancers, and
-                  early-career tech professionals.
-                </li>
-                <li>
-                  <strong className="text-slate-900">Key Locations:</strong>{" "}
-                  Gujrat, Lahore, Islamabad, Rawalpindi, Karachi, and major
-                  tier-2 cities via nationwide courier.
-                </li>
-                <li>
-                  <strong className="text-slate-900">Buying Preferences:</strong>{" "}
-                  Transparent PKR pricing, verified product specs, and low-risk
-                  Cash on Delivery.
-                </li>
-              </ul>
+              <dl className="mt-5 space-y-3.5 text-sm">
+                <div className="rounded-2xl bg-slate-50 p-3.5">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Target Audience
+                  </dt>
+                  <dd className="mt-1 text-slate-700">
+                    University students (ages 18–25), remote freelancers, and
+                    early-career tech professionals.
+                  </dd>
+                </div>
+                <div className="rounded-2xl bg-slate-50 p-3.5">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                    Reach &amp; Preferences
+                  </dt>
+                  <dd className="mt-1 text-slate-700">
+                    Gujrat, Lahore, Islamabad, Karachi &amp; tier-2 cities
+                    seeking verified specs and low-risk COD.
+                  </dd>
+                </div>
+              </dl>
             </div>
 
-            <div className="border-t border-slate-100 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                Component 2 • Business &amp; Revenue Model
-              </span>
-              <h3 className="mt-1.5 text-lg font-bold text-slate-900">
-                Business-to-Consumer (B2C) Model
-              </h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-600">
-                <li>
-                  <strong className="text-slate-900">Parties Involved:</strong>{" "}
-                  CraftVibe Pakistan (Direct Retail Seller) &rarr; Individual
-                  Online Consumers (Buyers).
-                </li>
-                <li>
-                  <strong className="text-slate-900">Revenue Model:</strong>{" "}
-                  Direct retail product margin on curated workspace &amp; audio
-                  gear plus flat PKR 250 delivery on orders under PKR 5,000.
-                </li>
-                <li>
-                  <strong className="text-slate-900">Fulfillment Flow:</strong>{" "}
-                  Cart Checkout &rarr; COD / JazzCash / Easypaisa / Bank
-                  Transfer &rarr; 2–4 Day Courier Delivery.
-                </li>
-              </ul>
+            <div className="relative overflow-hidden rounded-3xl bg-slate-900 p-7 text-white shadow-xl lg:col-span-7">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/20 blur-3xl" />
+              <div className="relative">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-300 ring-1 ring-inset ring-indigo-400/30">
+                  Component 2 • Selected E-Commerce Model
+                </span>
+                <h3 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">
+                  Business-to-Consumer (B2C) Direct Retail
+                </h3>
+                <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-300">
+                  CraftVibe Pakistan (Seller) sells curated workspace &amp;
+                  audio products directly to end consumers (Buyers), removing
+                  middleman markups while maintaining consistent quality.
+                </p>
+
+                <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-300">
+                      Revenue Model
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                      Direct retail product margin + PKR 250 shipping below PKR
+                      5,000.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                      Payments
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                      COD, JazzCash, Easypaisa &amp; Bank Transfer.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                      Delivery
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                      2–4 working days nationwide via courier partners.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -285,25 +372,25 @@ export default function StorefrontClient() {
         {/* Categorized Product Catalog */}
         <section
           id="products"
-          className="border-y border-slate-200/80 bg-white py-16"
+          className="border-y border-slate-200/80 bg-white py-20"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
                   <Layers className="h-3.5 w-3.5" />
                   Curated Catalog
                 </span>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-slate-900 sm:text-4xl">
                   Workspace &amp; Lifestyle Essentials
                 </h2>
               </div>
 
-              {/* Category Filter Pills */}
+              {/* Modern Segmented Category Filter */}
               <div
                 role="tablist"
                 aria-label="Product categories"
-                className="flex flex-wrap gap-2"
+                className="inline-flex flex-wrap gap-1 rounded-2xl border border-slate-200/80 bg-slate-100/80 p-1.5 sm:rounded-full"
               >
                 {CATEGORIES.map((category) => {
                   const isActive = selectedCategory === category;
@@ -316,8 +403,8 @@ export default function StorefrontClient() {
                       onClick={() => setSelectedCategory(category)}
                       className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                         isActive
-                          ? "bg-indigo-600 text-white shadow-xs"
-                          : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-slate-100"
+                          ? "bg-white text-slate-900 shadow-sm"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       {category}
@@ -344,15 +431,15 @@ export default function StorefrontClient() {
         {/* Contact Us Section */}
         <section
           id="contact"
-          className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+          className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left Column: Contact Details */}
             <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <span className="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-indigo-700">
                 Contact Us
               </span>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.02em] text-slate-900">
                 Get in Touch with CraftVibe PK
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -361,58 +448,58 @@ export default function StorefrontClient() {
                 directly.
               </p>
 
-              <div className="mt-8 space-y-5">
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-indigo-600 shadow-xs">
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Email
                     </p>
-                    <p className="text-sm font-medium text-slate-900">
+                    <p className="text-sm font-semibold text-slate-900">
                       support@craftvibe.pk
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-indigo-600 shadow-xs">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Phone / WhatsApp
                     </p>
-                    <p className="text-sm font-medium text-slate-900">
+                    <p className="text-sm font-semibold text-slate-900">
                       +92 300 1234567
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-indigo-600 shadow-xs">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Location
                     </p>
-                    <p className="text-sm font-medium text-slate-900">
+                    <p className="text-sm font-semibold text-slate-900">
                       Gujrat / Lahore, Pakistan
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-indigo-600 shadow-xs">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                     <Clock className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                       Support Hours
                     </p>
-                    <p className="text-sm font-medium text-slate-900">
+                    <p className="text-sm font-semibold text-slate-900">
                       Mon–Sat, 9:00 AM – 6:00 PM
                     </p>
                   </div>
@@ -429,11 +516,11 @@ export default function StorefrontClient() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 font-semibold text-slate-900">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-white">
-              <Sparkles className="h-4 w-4" />
+      <footer className="border-t border-slate-200/80 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 font-semibold text-slate-900">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
+              <Sparkles className="h-3.5 w-3.5" />
             </span>
             <span>
               CraftVibe Pakistan — MGT-513 E-Commerce Project (University of
@@ -441,7 +528,7 @@ export default function StorefrontClient() {
             </span>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-6">
+          <nav className="flex flex-wrap items-center gap-6 font-medium">
             <Link href="/#home" className="hover:text-indigo-600">
               Home
             </Link>
