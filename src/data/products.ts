@@ -1,7 +1,8 @@
 export type ProductCategory =
-  | "Audio & Tech"
-  | "Desk & Workspace"
-  | "Everyday Carry";
+  | "Smartphones"
+  | "Audio & Earbuds"
+  | "Smartwatches"
+  | "Chargers & Accessories";
 
 export interface Product {
   id: string;
@@ -9,6 +10,7 @@ export interface Product {
   name: string;
   category: ProductCategory;
   price: number;
+  originalPrice?: number;
   shortDescription: string;
   fullDescription: string;
   image: string;
@@ -21,161 +23,297 @@ export interface Product {
 
 export const CATEGORIES: Array<"All" | ProductCategory> = [
   "All",
-  "Audio & Tech",
-  "Desk & Workspace",
-  "Everyday Carry",
+  "Smartphones",
+  "Audio & Earbuds",
+  "Smartwatches",
+  "Chargers & Accessories",
 ];
 
-export const HERO_WORKSPACE_IMAGE =
-  "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=1200&q=80";
+export const CATEGORY_SHOWCASE: Array<{
+  category: ProductCategory;
+  subtitle: string;
+  image: string;
+}> = [
+  {
+    category: "Smartphones",
+    subtitle: "PTA Approved Flagships",
+    image:
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    category: "Audio & Earbuds",
+    subtitle: "ANC Headphones & Pods",
+    image:
+      "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    category: "Smartwatches",
+    subtitle: "Fitness & AMOLED Wearables",
+    image:
+      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    category: "Chargers & Accessories",
+    subtitle: "MagSafe, GaN & Power Banks",
+    image:
+      "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80",
+  },
+];
+
+export const HERO_MOBILE_IMAGE =
+  "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1200&q=80";
 
 export const PRODUCTS: Product[] = [
   {
-    id: "cv-anc-40",
-    slug: "studiopro-anc-40-wireless-headphones",
-    name: "StudioPro ANC 40 Wireless Over-Ear Headphones",
-    category: "Audio & Tech",
-    price: 12950,
+    id: "airpods-pro-2",
+    slug: "apple-airpods-pro-2nd-gen-usbc",
+    name: "Apple AirPods Pro (2nd Gen) with MagSafe USB-C",
+    category: "Audio & Earbuds",
+    price: 64500,
+    originalPrice: 69900,
     badge: "Flagship SEO Product",
     isFlagshipSeo: true,
     shortDescription:
-      "Hybrid active noise cancellation with 40-hour battery life and studio-grade 40mm drivers.",
+      "H2 chip Active Noise Cancellation, Adaptive Audio, and Precision Finding USB-C MagSafe charging case.",
     fullDescription:
-      "Engineered for Pakistani university students, remote developers, and commuters who need distraction-free focus. The StudioPro ANC 40 combines hybrid -38dB active noise cancellation with plush memory-foam earcups, multipoint Bluetooth 5.3 pairing, and USB-C fast charging that delivers 5 hours of playback in just 10 minutes.",
+      "Powered by the Apple H2 headphone chip, AirPods Pro (2nd Generation) deliver up to 2x more Active Noise Cancellation, Personalized Spatial Audio, and Adaptive Transparency. Includes a dust-, sweat-, and water-resistant MagSafe Charging Case (USB-C) with built-in speaker and lanyard loop.",
+    image:
+      "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=1000&q=80",
+    specs: [
+      "Apple H2 chip with up to 2x Active Noise Cancellation",
+      "Adaptive Audio & Conversation Awareness",
+      "Up to 6 hours listening time (30 hours with MagSafe USB-C case)",
+      "IP54 dust, sweat, and water resistant (earbuds & case)",
+      "4 pairs of silicone ear tips (XS, S, M, L) included",
+    ],
+    seoTitle:
+      "Buy Apple AirPods Pro 2nd Gen USB-C in Pakistan | Original Price | CraftVibe",
+    seoDescription:
+      "Shop original Apple AirPods Pro (2nd Generation) with MagSafe USB-C case in Pakistan. Active Noise Cancellation, official warranty, and fast Cash on Delivery at CraftVibe.",
+  },
+  {
+    id: "samsung-s24-ultra",
+    slug: "samsung-galaxy-s24-ultra-256gb-pta",
+    name: "Samsung Galaxy S24 Ultra 5G (12GB / 256GB — PTA Approved)",
+    category: "Smartphones",
+    price: 389000,
+    originalPrice: 415000,
+    badge: "PTA Approved",
+    shortDescription:
+      "6.8\" QHD+ Dynamic AMOLED 2X, Titanium frame, 200MP quad camera, and integrated S Pen.",
+    fullDescription:
+      "Built with a durable Titanium exterior and Corning Gorilla Armor display, the Samsung Galaxy S24 Ultra brings Galaxy AI, a 200MP pro-grade camera with 5x optical telephoto zoom, Snapdragon 8 Gen 3 performance, and an embedded S Pen for productivity.",
+    image:
+      "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=1000&q=80",
+    specs: [
+      "6.8\" QHD+ Dynamic AMOLED 2X, 120Hz (2600 nits peak)",
+      "Snapdragon 8 Gen 3 for Galaxy • 12GB RAM • 256GB UFS 4.0",
+      "200MP Wide + 50MP 5x Telephoto + 12MP Ultra-Wide",
+      "5,000mAh battery with 45W Super Fast Charging",
+      "Official PTA Approved • Dual SIM + eSIM",
+    ],
+    seoTitle:
+      "Samsung Galaxy S24 Ultra 256GB PTA Approved Price in Pakistan | CraftVibe",
+    seoDescription:
+      "Order PTA Approved Samsung Galaxy S24 Ultra 5G (12GB/256GB) Titanium in Pakistan with nationwide insured delivery and verified warranty.",
+  },
+  {
+    id: "iphone-15-pro-max",
+    slug: "apple-iphone-15-pro-max-256gb-titanium",
+    name: "Apple iPhone 15 Pro Max (256GB — Natural Titanium)",
+    category: "Smartphones",
+    price: 425000,
+    badge: "PTA Approved",
+    shortDescription:
+      "Aerospace-grade titanium design, A17 Pro chip, Action Button, and 5x Tetraprism telephoto camera.",
+    fullDescription:
+      "Forged in aerospace-grade titanium, iPhone 15 Pro Max features the groundbreaking A17 Pro chip, a customizable Action button, USB-C with USB 3 transfer speeds, and a 48MP Main camera system paired with a 5x Telephoto lens.",
+    image:
+      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=80",
+    specs: [
+      "6.7\" Super Retina XDR ProMotion OLED (120Hz)",
+      "Apple A17 Pro 3nm chip • 256GB storage",
+      "48MP Main + 12MP 5x Telephoto + 12MP Ultra-Wide",
+      "USB-C connector with USB 3 (up to 10Gb/s)",
+      "PTA Approved • Factory Unlocked",
+    ],
+    seoTitle:
+      "Apple iPhone 15 Pro Max 256GB PTA Price in Pakistan | CraftVibe",
+    seoDescription:
+      "Buy Apple iPhone 15 Pro Max 256GB Natural Titanium PTA Approved in Pakistan. Factory sealed with insured delivery at CraftVibe.",
+  },
+  {
+    id: "pixel-8-pro",
+    slug: "google-pixel-8-pro-128gb-obsidian",
+    name: "Google Pixel 8 Pro (12GB / 128GB — Obsidian)",
+    category: "Smartphones",
+    price: 195000,
+    shortDescription:
+      "6.7\" Super Actua LTPO OLED, Google Tensor G3, Pro camera controls, and 7 years of OS updates.",
+    fullDescription:
+      "Google Pixel 8 Pro pairs the custom Tensor G3 chip with Google's brightest Super Actua display and a triple rear camera system featuring a 50MP main sensor, 48MP ultrawide with Macro Focus, and 48MP 5x telephoto.",
+    image:
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=80",
+    specs: [
+      "6.7\" Super Actua LTPO OLED (1–120Hz)",
+      "Google Tensor G3 + Titan M2 security coprocessor",
+      "50MP Main + 48MP Ultrawide + 48MP 5x Telephoto",
+      "5,050mAh battery with 30W fast charging & Qi wireless",
+      "IP68 water and dust protection",
+    ],
+    seoTitle:
+      "Google Pixel 8 Pro 128GB Price in Pakistan | CraftVibe",
+    seoDescription:
+      "Shop Google Pixel 8 Pro Obsidian in Pakistan. Pro-grade AI photography, Super Actua 120Hz OLED, and fast nationwide COD.",
+  },
+  {
+    id: "apple-watch-s9",
+    slug: "apple-watch-series-9-45mm-midnight",
+    name: "Apple Watch Series 9 GPS (45mm — Midnight Aluminum)",
+    category: "Smartwatches",
+    price: 112000,
+    originalPrice: 119000,
+    badge: "Bestseller",
+    shortDescription:
+      "S9 SiP dual-core processor, Double Tap gesture, 2,000-nit Always-On Retina display.",
+    fullDescription:
+      "Apple Watch Series 9 features the custom S9 SiP for faster on-device Siri, the magical Double Tap gesture for one-handed control, Blood Oxygen and ECG sensors, Crash Detection, and a brilliant 2,000-nit Always-On Retina display.",
+    image:
+      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1000&q=80",
+    specs: [
+      "45mm Midnight Aluminum case with Sport Band",
+      "S9 SiP with 4-core Neural Engine & Double Tap gesture",
+      "Always-On Retina LTPO OLED (up to 2,000 nits)",
+      "ECG, Blood Oxygen, Heart Rate & Sleep Stages tracking",
+      "WR50 swimproof + fast USB-C magnetic charging",
+    ],
+    seoTitle:
+      "Apple Watch Series 9 45mm GPS Price in Pakistan | CraftVibe",
+    seoDescription:
+      "Buy Apple Watch Series 9 45mm Midnight Aluminum in Pakistan. Official S9 SiP smartwatch with fast nationwide delivery.",
+  },
+  {
+    id: "galaxy-watch-6-classic",
+    slug: "samsung-galaxy-watch-6-classic-47mm",
+    name: "Samsung Galaxy Watch 6 Classic (47mm — Rotating Bezel)",
+    category: "Smartwatches",
+    price: 78500,
+    shortDescription:
+      "Iconic stainless steel rotating bezel, Sapphire Crystal glass, BIA body composition & Wear OS.",
+    fullDescription:
+      "Combining timeless watchmaking with smart health tracking, the Galaxy Watch 6 Classic brings back the tactile stainless steel rotating bezel alongside a larger Sapphire Crystal AMOLED display, sleep coaching, and Google Wear OS.",
+    image:
+      "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=1000&q=80",
+    specs: [
+      "47mm Stainless Steel case with physical rotating bezel",
+      "1.5\" Super AMOLED with Sapphire Crystal protection",
+      "Exynos W930 Dual-Core • 2GB RAM • 16GB storage",
+      "BIA Body Composition, ECG & Sleep Coaching",
+      "5ATM + IP68 + MIL-STD-810H durability",
+    ],
+    seoTitle:
+      "Samsung Galaxy Watch 6 Classic 47mm in Pakistan | CraftVibe",
+    seoDescription:
+      "Order Samsung Galaxy Watch 6 Classic 47mm with rotating bezel in Pakistan. Fast Cash on Delivery and digital payments.",
+  },
+  {
+    id: "sony-wh1000xm5",
+    slug: "sony-wh-1000xm5-wireless-anc-headphones",
+    name: "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+    category: "Audio & Earbuds",
+    price: 89900,
+    originalPrice: 96000,
+    badge: "Top Rated",
+    shortDescription:
+      "Industry-leading 8-microphone ANC, 30-hour battery life, LDAC Hi-Res Audio, and multipoint Bluetooth.",
+    fullDescription:
+      "Equipped with two processors controlling 8 microphones, the Sony WH-1000XM5 delivers exceptional noise cancellation from airplane cabins to busy cafes. Enjoy crystal-clear voice calls, soft fit leather earpads, and 3 hours of playback from a 3-minute USB-C PD charge.",
     image:
       "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
     specs: [
-      "Hybrid Active Noise Cancellation (-38dB) + Transparency Mode",
-      "Up to 40 hours continuous playback (ANC On)",
-      "40mm custom neodymium dynamic drivers",
-      "Bluetooth 5.3 multipoint + 3.5mm wired backup cable",
-      "USB-C rapid charge (10 min = 5 hours listening)",
+      "8 microphones + Auto NC Optimizer for best-in-class ANC",
+      "30mm precision-engineered carbon fiber driver unit",
+      "Up to 30 hours battery life (ANC On) + USB-C PD quick charge",
+      "Multipoint Bluetooth 5.2 + Speak-to-Chat",
+      "Collapsible carrying case & 3.5mm audio cable included",
     ],
     seoTitle:
-      "Buy StudioPro ANC 40 Wireless Noise Cancelling Headphones in Pakistan | CraftVibe",
+      "Sony WH-1000XM5 Wireless ANC Headphones Price in Pakistan | CraftVibe",
     seoDescription:
-      "Shop StudioPro ANC 40 Bluetooth over-ear headphones with 40-hour battery life and active noise cancellation. Fast Cash on Delivery across Pakistan at CraftVibe.",
+      "Buy Sony WH-1000XM5 wireless noise cancelling headphones in Pakistan with fast COD and nationwide courier shipping.",
   },
   {
-    id: "cv-ergo-stand",
-    slug: "ergolift-aluminum-laptop-stand",
-    name: "ErgoLift Aluminum Laptop Stand",
-    category: "Desk & Workspace",
-    price: 4950,
-    badge: "Bestseller",
+    id: "anker-737-powerbank",
+    slug: "anker-737-powercore-24000mah-140w",
+    name: "Anker 737 PowerCore 24,000mAh 140W PD Power Bank",
+    category: "Chargers & Accessories",
+    price: 24500,
+    badge: "Fast Charging",
     shortDescription:
-      "CNC-machined anodized aluminum riser with 6-level tilt adjustment and open airflow cooling.",
+      "140W bidirectional USB-C PD 3.1 power bank with smart digital wattage display for phones & MacBooks.",
     fullDescription:
-      "Say goodbye to neck strain during long study or coding sessions. The ErgoLift Aluminum Laptop Stand elevates your 11-inch to 17-inch laptop to an ergonomic eye level while its open-frame bridge dissipates heat naturally—keeping your machine cool even in warm summer weather.",
-    image:
-      "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1000&q=80",
-    specs: [
-      "Aerospace-grade anodized aluminum alloy body",
-      "Supports laptops from 11\" to 17\" (up to 6 kg)",
-      "Non-slip silicone pads prevent scratches and wobble",
-      "Folds flat for easy backpack portability",
-      "Open-back ventilation reduces thermal throttling",
-    ],
-    seoTitle:
-      "ErgoLift Aluminum Laptop Stand in Pakistan | Ergonomic Desk Riser | CraftVibe",
-    seoDescription:
-      "Order the ErgoLift CNC aluminum laptop stand for better posture and cooling. Ideal for students and remote workers in Pakistan with nationwide COD.",
-  },
-  {
-    id: "cv-keychrono-kb",
-    slug: "keychrono-mechanical-wireless-keyboard",
-    name: "KeyChrono Mechanical Wireless Keyboard",
-    category: "Desk & Workspace",
-    price: 14500,
-    shortDescription:
-      "Compact 75% hot-swappable mechanical keyboard with dual-mode wireless and Mac/Windows layout.",
-    fullDescription:
-      "Built for crisp tactile feedback without cluttering your desk. The KeyChrono 75% mechanical keyboard pairs seamlessly with up to three devices via Bluetooth 5.1 or low-latency USB-C wired mode, featuring pre-lubed tactile switches, double-shot PBT keycaps, and a 4,000mAh rechargeable battery.",
-    image:
-      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=80",
-    specs: [
-      "Compact 84-key (75%) space-saving layout",
-      "Hot-swappable PCB compatible with 3-pin & 5-pin switches",
-      "Tri-device Bluetooth 5.1 + USB-C wired connectivity",
-      "Durable double-shot PBT keycaps with warm white backlight",
-      "4,000mAh battery lasting up to 180 hours (backlight off)",
-    ],
-    seoTitle:
-      "KeyChrono Mechanical Wireless Keyboard Pakistan | 75% Hot-Swappable | CraftVibe",
-    seoDescription:
-      "Upgrade your typing experience with the KeyChrono 75% wireless mechanical keyboard. Dual Mac/Windows support and Cash on Delivery across Pakistan.",
-  },
-  {
-    id: "cv-voltbank-20k",
-    slug: "voltbank-20000mah-pd-fast-power-bank",
-    name: "VoltBank 20,000mAh PD Fast Power Bank",
-    category: "Audio & Tech",
-    price: 6850,
-    shortDescription:
-      "65W USB-C Power Delivery portable charger built for smartphones, tablets, and ultrabooks.",
-    fullDescription:
-      "Reliable backup power for load-shedding, campus days, and intercity travel. The VoltBank 20,000mAh delivers up to 65W bidirectional USB-C PD output—capable of fast-charging a MacBook Air, iPad, or flagship Android phone simultaneously with intelligent multi-protect surge circuitry.",
+      "Built for power users and load-shedding backup, the Anker 737 (GaNPrime) delivers up to 140W two-way USB-C Power Delivery 3.1—charging an iPhone 15 Pro up to 5 times or a MacBook Pro 16-inch at full speed while displaying real-time wattage on its crisp OLED screen.",
     image:
       "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=80",
     specs: [
-      "20,000mAh high-density lithium-polymer cell capacity",
-      "65W USB-C PD output + dual 18W USB-A QC 3.0 ports",
-      "Digital LED percentage display for exact charge status",
-      "Airline-safe capacity with over-voltage & thermal protection",
-      "Matte scratch-resistant polycarbonate shell",
+      "24,000mAh high-capacity airline-approved battery",
+      "140W Max USB-C PD 3.1 (2x USB-C + 1x USB-A)",
+      "Smart Digital Display showing real-time wattage & temp",
+      "ActiveShield 2.0 continuous temperature monitoring",
+      "Recharges to 70% in just 30 minutes",
     ],
     seoTitle:
-      "VoltBank 20,000mAh 65W PD Fast Power Bank in Pakistan | CraftVibe",
+      "Anker 737 24,000mAh 140W Power Bank in Pakistan | CraftVibe",
     seoDescription:
-      "Buy VoltBank 20,000mAh 65W USB-C PD power bank for laptops and phones. Reliable backup power with fast delivery across Pakistan.",
+      "Shop Anker 737 140W PD 3.1 power bank (24,000mAh) in Pakistan for smartphones and laptops. Cash on Delivery nationwide.",
   },
   {
-    id: "cv-nomadtech-pack",
-    slug: "nomadtech-water-resistant-everyday-backpack",
-    name: "NomadTech Water-Resistant Everyday Backpack",
-    category: "Everyday Carry",
-    price: 7400,
+    id: "apple-magsafe-combo",
+    slug: "apple-magsafe-15w-charger-20w-adapter",
+    name: "Apple MagSafe 15W Wireless Charger + 20W USB-C Adapter",
+    category: "Chargers & Accessories",
+    price: 12800,
     shortDescription:
-      "Minimalist 22L commuter pack with suspended 16-inch laptop sleeve and hidden anti-theft pocket.",
+      "Magnetic snap-on 15W fast wireless charging bundle for iPhone 12 through iPhone 16 series.",
     fullDescription:
-      "Designed for daily university commutes and co-working spaces across Lahore, Islamabad, and Karachi. Crafted from 900D water-repellent ballistic nylon with YKK weather-sealed zippers, the NomadTech Backpack organizes your laptop, charger, headphones, and notebook in a sleek, structured silhouette.",
+      "Perfectly aligned magnets attach cleanly to your iPhone for faster wireless charging up to 15W. This ready-to-use bundle pairs the official Apple MagSafe Charger (1m braided USB-C cable) with the Apple 20W USB-C Power Adapter.",
     image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1586816879360-004f5b0c51e5?auto=format&fit=crop&w=1000&q=80",
     specs: [
-      "22L capacity with dedicated padded 16\" laptop compartment",
-      "900D water-resistant fabric + weather-sealed main zipper",
-      "Breathable air-mesh back panel & luggage pass-through strap",
-      "Hidden rear passport/wallet pocket for secure travel",
-      "Internal tech organizer for cables, SSDs, and power bank",
+      "Up to 15W fast magnetic wireless charging for iPhone",
+      "Qi-compatible for AirPods wireless charging cases",
+      "Includes genuine Apple 20W USB-C Power Adapter",
+      "1-meter integrated USB-C cable",
+      "Precision magnetic alignment with MagSafe cases",
     ],
     seoTitle:
-      "NomadTech Water-Resistant Laptop Backpack in Pakistan | Everyday Carry | CraftVibe",
+      "Apple MagSafe 15W Charger + 20W Adapter Bundle Pakistan | CraftVibe",
     seoDescription:
-      "Shop the NomadTech 22L water-resistant everyday backpack with 16-inch padded laptop sleeve. Built for Pakistani commuters with COD delivery.",
+      "Order Apple MagSafe 15W Wireless Charger with 20W USB-C Adapter in Pakistan. Fast Cash on Delivery at CraftVibe.",
   },
   {
-    id: "cv-auradesk-lamp",
-    slug: "auradesk-minimalist-led-task-lamp",
-    name: "AuraDesk Minimalist LED Task Lamp",
-    category: "Desk & Workspace",
-    price: 5400,
+    id: "spigen-magfit-case",
+    slug: "spigen-ultra-hybrid-magfit-iphone-15-pro",
+    name: "Spigen Ultra Hybrid MagFit Case (iPhone 15 Pro)",
+    category: "Chargers & Accessories",
+    price: 4850,
     shortDescription:
-      "Flicker-free asymmetrical desk light with stepless dimming and 3 color temperature presets.",
+      "Crystal-clear anti-yellowing hybrid bumper with integrated MagSafe ring and Air Cushion corners.",
     fullDescription:
-      "Protect your eyes during late-night assignment sprints and design reviews. The AuraDesk LED Task Lamp uses high-CRI (Ra>95) flicker-free LEDs with a weighted matte-black base and precision-hinged arm that illuminates your desk evenly without screen glare.",
+      "Show off your iPhone's titanium finish without sacrificing drop protection. The Spigen Ultra Hybrid MagFit combines a shock-absorbent TPU bumper, rigid polycarbonate back, raised screen/camera bezels, and a strong built-in magnetic ring for MagSafe wallets and chargers.",
     image:
-      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=1000&q=80",
     specs: [
-      "High CRI (Ra > 95) flicker-free & low-blue-light LEDs",
-      "3 color temperatures: Warm (3000K), Neutral (4500K), Cool (6000K)",
-      "Touch-sensitive stepless brightness slider",
-      "Weighted non-slip base with 180° articulating aluminum arm",
-      "Low 10W USB-C power draw (works with power banks too)",
+      "Integrated MagSafe magnetic ring for wallets & chargers",
+      "Air Cushion Technology on all four corners",
+      "Infused blue-resin PC back resists yellowing",
+      "Raised bezels protect Super Retina display & cameras",
+      "Tactile covered buttons with precise port cutouts",
     ],
     seoTitle:
-      "AuraDesk Minimalist LED Task Lamp in Pakistan | Eye-Care Desk Light | CraftVibe",
+      "Spigen Ultra Hybrid MagFit Case iPhone 15 Pro Pakistan | CraftVibe",
     seoDescription:
-      "Illuminate your study or home office with the AuraDesk flicker-free LED task lamp. 3 color modes, stepless dimming, and COD across Pakistan.",
+      "Buy original Spigen Ultra Hybrid MagFit clear case for iPhone 15 Pro in Pakistan. Drop protection + MagSafe ready.",
   },
 ];
 
