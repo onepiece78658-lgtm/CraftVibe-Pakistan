@@ -7,6 +7,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  ExternalLink,
   Headphones,
   Mail,
   MapPin,
@@ -337,6 +338,13 @@ export default function StorefrontClient() {
                       <ShoppingBag className="h-4 w-4" />
                       Buy Now — {formatPKR(flagshipSeoProduct.price)}
                     </button>
+                    <Link
+                      href={`/products/${flagshipSeoProduct.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-300 transition-colors hover:text-white"
+                    >
+                      Open Live SEO Page
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </div>
 
