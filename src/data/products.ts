@@ -129,7 +129,7 @@ export const PRODUCTS: Product[] = [
     fullDescription:
       "Forged in aerospace-grade titanium, iPhone 15 Pro Max features the groundbreaking A17 Pro chip, a customizable Action button, USB-C with USB 3 transfer speeds, and a 48MP Main camera system paired with a 5x Telephoto lens.",
     image:
-      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1000&q=80",
     specs: [
       "6.7\" Super Retina XDR ProMotion OLED (120Hz)",
       "Apple A17 Pro 3nm chip • 256GB storage",
@@ -229,7 +229,7 @@ export const PRODUCTS: Product[] = [
     fullDescription:
       "Equipped with two processors controlling 8 microphones, the Sony WH-1000XM5 delivers exceptional noise cancellation from airplane cabins to busy cafes. Enjoy crystal-clear voice calls, soft fit leather earpads, and 3 hours of playback from a 3-minute USB-C PD charge.",
     image:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=1000&q=80",
     specs: [
       "8 microphones + Auto NC Optimizer for best-in-class ANC",
       "30mm precision-engineered carbon fiber driver unit",
