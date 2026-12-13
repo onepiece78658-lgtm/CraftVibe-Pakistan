@@ -29,7 +29,6 @@ import {
   CATEGORIES,
   CATEGORY_SHOWCASE,
   formatPKR,
-  HERO_MOBILE_IMAGE,
   Product,
   ProductCategory,
   PRODUCTS,
@@ -131,88 +130,127 @@ export default function StorefrontClient() {
       />
 
       <main className="flex-1">
-        {/* AMANTO-Inspired Light-Studio Split Hero */}
+        {/* Exact AMANTO-Style Split White + Diagonal Cool-Grey Hero */}
         <section
           id="home"
-          className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-slate-100 via-white to-slate-200/70"
+          className="relative overflow-hidden border-b border-slate-200 bg-white"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:px-8">
-            {/* Left Column: Minimalist Editorial Copy */}
-            <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-700 shadow-2xs ring-1 ring-slate-200">
-                CraftVibe Pakistan • Mobile &amp; Tech
-              </span>
+          {/* Cool-grey diagonal right-side plane (matches AMANTO hero) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] bg-[#dce2ea] lg:block"
+            style={{
+              clipPath: "polygon(0 0, 100% 0, 100% 100%, 26% 100%)",
+            }}
+          />
 
-              <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.08]">
-                Flagship Phones &amp; Mobile Gear
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:px-8">
+            {/* Left Column: Pure White Minimal Editorial Copy */}
+            <div className="lg:col-span-5 lg:pr-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                CraftVibe Pakistan • Fall 2026
+              </p>
+
+              <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl sm:leading-[1.1]">
+                Smartphones &amp; Mobile Tech
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-                PTA-approved smartphones, Apple AirPods Pro, AMOLED
-                smartwatches, and fast MagSafe &amp; GaN chargers—delivered
-                nationwide with Cash on Delivery.
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-500">
+                PTA-approved flagship phones, AirPods Pro, smartwatches, and
+                fast MagSafe chargers delivered across Pakistan with Cash on
+                Delivery.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#products"
-                  className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-colors hover:bg-indigo-600"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-7 py-3 text-[11px] font-bold uppercase tracking-widest text-white shadow-sm transition-colors hover:bg-indigo-600"
                 >
                   Shop Now
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
                 <a
                   href="#about"
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-xs font-bold uppercase tracking-wider text-slate-700 transition-colors hover:bg-slate-50"
+                  className="inline-flex items-center rounded-full border border-slate-200 bg-white px-5 py-3 text-[11px] font-bold uppercase tracking-widest text-slate-700 transition-colors hover:bg-slate-50"
                 >
                   Business Model
                 </a>
               </div>
             </div>
 
-            {/* Right Column: Clean Studio Product Visual */}
-            <div className="lg:col-span-7">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xl">
-                <Image
-                  src={HERO_MOBILE_IMAGE}
-                  alt="Smartphones and mobile accessories collection at CraftVibe Pakistan"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent" />
+            {/* Right Column: Floating Tilted Smartphones Collage (AMANTO style) */}
+            <div className="relative flex min-h-[320px] items-center justify-center sm:min-h-[380px] lg:col-span-7">
+              {/* Mobile/Tablet fallback grey diagonal */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-3xl bg-[#dce2ea] lg:hidden"
+              />
+
+              <div className="relative flex h-[320px] w-full max-w-lg items-center justify-center sm:h-[370px]">
+                {/* Top-Right Tilted Phone (Colorful Edge Display) */}
+                <div className="absolute right-12 top-2 h-44 w-28 rotate-[28deg] overflow-hidden rounded-[1.4rem] border-[5px] border-slate-900 bg-slate-900 shadow-2xl sm:right-20 sm:h-52 sm:w-32">
+                  <Image
+                    src={PRODUCTS[3].image}
+                    alt="Google Pixel 8 Pro"
+                    fill
+                    sizes="140px"
+                    className="object-cover"
+                  />
+                </div>
+
+                {/* Center-Main Tilted Flagship Phone */}
+                <div className="relative z-10 -translate-x-4 translate-y-4 -rotate-[22deg] overflow-hidden rounded-[2rem] border-[7px] border-slate-900 bg-slate-950 shadow-[0_25px_50px_-12px_rgba(15,23,42,0.45)] h-60 w-36 sm:h-72 sm:w-44">
+                  {/* Dynamic Island notch */}
+                  <div className="absolute left-1/2 top-2.5 z-20 h-3 w-12 -translate-x-1/2 rounded-full bg-slate-950" />
+                  <Image
+                    src={PRODUCTS[2].image}
+                    alt="Apple iPhone 15 Pro Max"
+                    fill
+                    priority
+                    sizes="180px"
+                    className="object-cover"
+                  />
+                </div>
+
+                {/* Far-Right Titanium White Phone Edge */}
+                <div className="absolute -right-2 bottom-4 h-52 w-32 rotate-[18deg] overflow-hidden rounded-[1.6rem] border-[6px] border-slate-200 bg-white shadow-xl sm:right-0 sm:h-60 sm:w-36">
+                  <Image
+                    src={PRODUCTS[1].image}
+                    alt="Samsung Galaxy S24 Ultra"
+                    fill
+                    sizes="150px"
+                    className="object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* 4-Column Category Showcase Strip (AMANTO Style) */}
-          <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {/* 4-Column Minimal Category Showcase Strip (AMANTO Style) */}
+          <div className="relative border-t border-slate-100 bg-white">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-slate-100 sm:grid-cols-4 sm:divide-y-0">
               {CATEGORY_SHOWCASE.map((item) => (
                 <button
                   key={item.category}
                   type="button"
                   onClick={() => handleCategoryShowcaseClick(item.category)}
-                  className="group flex items-center gap-3.5 rounded-2xl border border-slate-200 bg-white p-3.5 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
+                  className="group flex flex-col items-center justify-center px-4 py-6 text-center transition-colors hover:bg-slate-50"
                 >
-                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                  <div className="relative h-16 w-16 overflow-hidden rounded-2xl bg-slate-100 shadow-2xs">
                     <Image
                       src={item.image}
                       alt={item.category}
                       fill
-                      sizes="56px"
+                      sizes="64px"
                       className="object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-slate-900 group-hover:text-indigo-600 sm:text-sm">
-                      {item.category}
-                    </p>
-                    <p className="truncate text-[11px] text-slate-500">
-                      {item.subtitle}
-                    </p>
-                  </div>
+                  <p className="mt-3 text-xs font-bold text-slate-900 group-hover:text-indigo-600 sm:text-sm">
+                    {item.category}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-400">
+                    {item.subtitle}
+                  </p>
                 </button>
               ))}
             </div>
