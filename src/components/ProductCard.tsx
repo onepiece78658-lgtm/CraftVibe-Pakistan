@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Check, Eye, Plus, SearchCheck } from "lucide-react";
+import { Check, Eye, Plus, ShoppingBag } from "lucide-react";
 import { formatPKR, Product } from "@/data/products";
 
 interface ProductCardProps {
@@ -24,96 +24,111 @@ export default function ProductCard({
     setTimeout(() => setJustAdded(false), 1200);
   };
 
+  const badgeText = product.originalPrice
+    ? "SALE"
+    : product.isFlagshipSeo
+      ? "SEO DEMO"
+      : "NEW";
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg">
-      {/* Studio Image Container */}
-      <button
-        type="button"
-        onClick={() => onViewDetails(product)}
-        className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 text-left focus:outline-none"
-      >
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg">
+      {/* Studio Image Container with Hover-Reveal Actions */}
+      <div className="relative aspect-square w-full overflow-hidden bg-[#F4F5F7]">
+        <button
+          type="button"
+          onClick={() => onViewDetails(product)}
+          aria-label={`Quick view ${product.name}`}
+          className="relative h-full w-full focus:outline-none"
+        >
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 50vw, 25vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </button>
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {product.badge && (
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide shadow-xs ${
-                product.isFlagshipSeo
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-900 text-white"
-              }`}
-            >
-              {product.isFlagshipSeo && <SearchCheck className="h-3 w-3" />}
-              {product.badge}
-            </span>
-          )}
+        {/* Minimal Vibrant Green Badge */}
+        <span className="absolute left-3 top-3 rounded-full bg-[#65B32E] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+          {badgeText}
+        </span>
+
+        {/* Hover-Reveal Quick View & Add to Cart Icons */}
+        <div className="absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-center gap-2 opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+          <button
+            type="button"
+            onClick={() => onViewDetails(product)}
+            aria-label={`Quick view ${product.name}`}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#111111] shadow-md transition-colors hover:bg-[#000000] hover:text-white"
+          >
+            <Eye className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={handleAdd}
+            aria-label={`Add ${product.name} to cart`}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#000000] text-white shadow-md transition-colors hover:bg-[#65B32E]"
+          >
+            {justAdded ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <ShoppingBag className="h-4 w-4" />
+            )}
+          </button>
         </div>
-      </button>
+      </div>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col p-4">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">
+      {/* Centered/Clean Product Metadata */}
+      <div className="flex flex-1 flex-col p-4 text-center">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#666666]">
           {product.category}
         </span>
 
         <h3
           onClick={() => onViewDetails(product)}
-          className="mt-1 cursor-pointer text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600 line-clamp-2"
+          className="mt-1.5 cursor-pointer text-sm font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#65B32E] line-clamp-2"
         >
           {product.name}
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-slate-500">
-          {product.shortDescription}
-        </p>
-
-        {/* Price Row */}
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-base font-extrabold tabular-nums text-slate-900">
+        <div className="mt-2.5 flex items-baseline justify-center gap-2">
+          <span className="text-sm font-extrabold tabular-nums text-[#111111]">
             {formatPKR(product.price)}
           </span>
           {product.originalPrice && (
-            <span className="text-xs tabular-nums text-slate-400 line-through">
+            <span className="text-xs tabular-nums text-[#666666] line-through">
               {formatPKR(product.originalPrice)}
             </span>
           )}
         </div>
 
-        {/* Actions */}
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">
+        {/* Mobile / Direct Action Row */}
+        <div className="mt-3.5 flex items-center justify-center gap-2 pt-2">
           <button
             type="button"
             onClick={() => onViewDetails(product)}
-            aria-label={`View details for ${product.name}`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+            className="rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-[#666666] transition-colors hover:border-[#111111] hover:text-[#111111]"
           >
-            <Eye className="h-3.5 w-3.5" />
             Details
           </button>
-
           <button
             type="button"
             onClick={handleAdd}
-            className={`inline-flex items-center justify-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-white transition-all active:scale-95 ${
+            className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-white transition-colors ${
               justAdded
-                ? "bg-emerald-600 hover:bg-emerald-600"
-                : "bg-slate-900 hover:bg-indigo-600"
+                ? "bg-[#65B32E]"
+                : "bg-[#000000] hover:bg-[#65B32E]"
             }`}
           >
             {justAdded ? (
               <>
-                <Check className="h-3.5 w-3.5" />
+                <Check className="h-3 w-3" />
                 Added
               </>
             ) : (
               <>
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3 w-3" />
                 Add to Cart
               </>
             )}

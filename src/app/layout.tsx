@@ -1,35 +1,36 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "CraftVibe Pakistan | Smart Lifestyle & Workspace Essentials",
+    default: "CraftVibe Pakistan | Smartphones & Mobile Accessories",
     template: "%s",
   },
   description:
-    "CraftVibe Pakistan is an academic e-commerce demonstration store offering reliable, fairly priced tech, workspace, and everyday carry essentials with nationwide Cash on Delivery.",
+    "CraftVibe Pakistan offers PTA-approved smartphones, Apple AirPods Pro, AMOLED smartwatches, and fast MagSafe & GaN chargers with nationwide Cash on Delivery.",
   keywords: [
     "CraftVibe Pakistan",
-    "workspace essentials Pakistan",
-    "wireless headphones Pakistan",
-    "desk setup accessories",
-    "academic e-commerce demo",
+    "smartphones Pakistan",
+    "Apple AirPods Pro Pakistan",
+    "mobile accessories Pakistan",
+    "PTA approved phones",
   ],
   openGraph: {
-    title: "CraftVibe Pakistan | Smart Lifestyle & Workspace Essentials",
+    title: "CraftVibe Pakistan | Smartphones & Mobile Accessories",
     description:
-      "Shop curated tech, audio, and ergonomic workspace essentials delivered across Pakistan with Free Delivery above PKR 5,000 and Cash on Delivery.",
+      "Shop PTA-approved smartphones, wireless earbuds, smartwatches, and fast chargers across Pakistan with Free Delivery above PKR 5,000 and Cash on Delivery.",
     type: "website",
     locale: "en_PK",
     siteName: "CraftVibe Pakistan",
@@ -40,9 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900">
+      <body className="min-h-full flex flex-col bg-white text-[#111111] selection:bg-[#65B32E]/20 selection:text-[#111111]">
         {children}
       </body>
     </html>

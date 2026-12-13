@@ -2,49 +2,103 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, Search, SearchCheck, ShoppingBag, X } from "lucide-react";
+import {
+  ChevronDown,
+  Heart,
+  MapPin,
+  Menu,
+  Search,
+  SearchCheck,
+  ShoppingBag,
+  Truck,
+  User,
+  X,
+} from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
-import { ProductCategory } from "@/data/products";
+import { CATEGORIES, formatPKR, ProductCategory } from "@/data/products";
 
 interface NavbarProps {
   cartCount: number;
+  cartSubtotal: number;
   searchQuery: string;
+  selectedCategory: "All" | ProductCategory;
   onSearchChange: (q: string) => void;
   onSelectCategory: (cat: "All" | ProductCategory) => void;
   onOpenCart: () => void;
   onOpenSeoDemo: () => void;
+  onUtilityNotice: (msg: string) => void;
 }
-
-const SUB_NAV_CATEGORIES: Array<"All" | ProductCategory> = [
-  "All",
-  "Smartphones",
-  "Audio & Earbuds",
-  "Smartwatches",
-  "Chargers & Accessories",
-];
 
 export default function Navbar({
   cartCount,
+  cartSubtotal,
   searchQuery,
+  selectedCategory,
   onSearchChange,
   onSelectCategory,
   onOpenCart,
   onOpenSeoDemo,
+  onUtilityNotice,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleCategoryClick = (cat: "All" | ProductCategory) => {
-    onSelectCategory(cat);
+  const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
-    const el = document.getElementById("products");
+    const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    scrollToSection("products");
   };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white shadow-xs">
-      {/* Top Tier: Logo, Search Bar, Actions */}
-      <div className="border-b border-slate-200/80">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      {/* Tier 1: Top Utility Bar */}
+      <div className="border-b border-slate-100 bg-white text-[11px] text-[#666666]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <MapPin className="h-3.5 w-3.5 text-[#111111]" />
+            <span>
+              Welcome to <strong className="text-[#111111]">Craft Vibe Pakistan</strong> • PKR (Pakistan)
+            </span>
+          </div>
+
+          <div className="hidden items-center gap-5 sm:flex">
+            <button
+              type="button"
+              onClick={() =>
+                onUtilityNotice("Academic Demo Store — No account login required.")
+              }
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#111111]"
+            >
+              <User className="h-3 w-3" />
+              Account
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("hot-products")}
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#111111]"
+            >
+              <Heart className="h-3 w-3" />
+              Wishlist
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#111111]"
+            >
+              <Truck className="h-3 w-3" />
+              Track Order
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Tier 2: Main Middle Header */}
+      <div className="bg-white py-3.5 sm:py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left: Brand Logo */}
           <Link
             href="/#home"
@@ -53,43 +107,66 @@ export default function Navbar({
             <span className="transition-transform duration-200 group-hover:scale-105">
               <BrandLogo />
             </span>
-            <span className="flex items-center gap-1.5 text-lg font-extrabold tracking-tight text-slate-900">
-              CraftVibe
-              <span className="rounded-md bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                PK
+            <div className="leading-tight">
+              <span className="block text-base font-extrabold tracking-tight text-[#111111] sm:text-lg">
+                Craft Vibe
               </span>
-            </span>
+              <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-[#666666]">
+                Pakistan
+              </span>
+            </div>
           </Link>
 
-          {/* Center: Electronics Store Search Input */}
-          <div className="hidden max-w-md flex-1 md:block">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="search"
-                value={searchQuery}
+          {/* Center: Wide Pill Search Bar with Category Dropdown */}
+          <form
+            onSubmit={handleSearchSubmit}
+            className="hidden max-w-xl flex-1 items-center rounded-full border border-slate-200 bg-[#F4F5F7] p-1 transition-colors focus-within:border-[#111111] focus-within:bg-white md:flex"
+          >
+            <div className="relative flex items-center border-r border-slate-200 pr-2">
+              <select
+                aria-label="Filter search by category"
+                value={selectedCategory}
                 onChange={(e) => {
-                  onSearchChange(e.target.value);
-                  const el = document.getElementById("products");
-                  if (el && e.target.value.length === 1) {
-                    el.scrollIntoView({ behavior: "smooth" });
-                  }
+                  onSelectCategory(e.target.value as "All" | ProductCategory);
+                  scrollToSection("products");
                 }}
-                placeholder="Search iPhone 15, S24 Ultra, AirPods, MagSafe..."
-                aria-label="Search mobile phones and accessories"
-                className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-10 pr-4 text-xs text-slate-900 outline-none transition-colors focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/15"
-              />
+                className="appearance-none bg-transparent py-1.5 pl-3 pr-7 text-xs font-semibold text-[#111111] outline-none cursor-pointer"
+              >
+                {CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat === "All" ? "All Categories" : cat}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#666666]" />
             </div>
-          </div>
 
-          {/* Right: SEO Demo & Cart */}
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Search smartphones, AirPods, watches, chargers..."
+              aria-label="Search products"
+              className="flex-1 bg-transparent px-4 py-1.5 text-xs text-[#111111] placeholder:text-[#666666] outline-none"
+            />
+
+            <button
+              type="submit"
+              aria-label="Search catalog"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#000000] text-white transition-colors hover:bg-[#65B32E]"
+            >
+              <Search className="h-3.5 w-3.5" />
+            </button>
+          </form>
+
+          {/* Right: SEO Demo + Shopping Cart with Live Subtotal */}
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={onOpenSeoDemo}
-              className="hidden items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-[#F4F5F7] px-3.5 py-2 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111] hover:bg-white sm:inline-flex"
             >
-              <SearchCheck className="h-3.5 w-3.5" />
+              <SearchCheck className="h-3.5 w-3.5 text-[#65B32E]" />
               SEO Demo
             </button>
 
@@ -97,13 +174,22 @@ export default function Navbar({
               type="button"
               onClick={onOpenCart}
               aria-label={`Open shopping cart with ${cartCount} items`}
-              className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600"
+              className="flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left transition-colors hover:border-[#111111]"
             >
-              <ShoppingBag className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Cart</span>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-500 px-1.5 text-[11px] font-bold text-white">
-                {cartCount}
+              <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#000000] text-white">
+                <ShoppingBag className="h-4 w-4" />
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#65B32E] px-1 text-[10px] font-bold text-white">
+                  {cartCount}
+                </span>
               </span>
+              <div className="hidden sm:block">
+                <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#666666]">
+                  My Cart
+                </span>
+                <span className="block text-xs font-bold tabular-nums text-[#111111]">
+                  {formatPKR(cartSubtotal)}
+                </span>
+              </div>
             </button>
 
             <button
@@ -111,7 +197,7 @@ export default function Navbar({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+              className="inline-flex items-center justify-center rounded-full border border-slate-200 p-2 text-[#111111] hover:bg-[#F4F5F7] md:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" />
@@ -123,91 +209,144 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Bottom Dark Tier: Electronics Store Navigation Bar (AMANTO style) */}
+      {/* Tier 3: Primary Jet-Black Navigation Bar */}
       <nav
-        aria-label="Store Categories and Pages"
-        className="hidden bg-slate-900 text-white md:block"
+        aria-label="Primary Navigation"
+        className="hidden bg-[#111111] text-white md:block"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-6 py-2.5 text-xs font-medium">
+          <div className="flex items-center gap-7 py-3 text-xs font-semibold uppercase tracking-wider">
             <Link
               href="/#home"
-              className="text-slate-200 transition-colors hover:text-white"
+              className="text-white transition-colors hover:text-[#65B32E]"
             >
               Home
             </Link>
-            {SUB_NAV_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => handleCategoryClick(cat)}
-                className="text-slate-300 transition-colors hover:text-white"
-              >
-                {cat === "All" ? "All Products" : cat}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => {
+                onSelectCategory("All");
+                scrollToSection("products");
+              }}
+              className="text-slate-200 transition-colors hover:text-[#65B32E]"
+            >
+              Shop
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("categories")}
+              className="text-slate-200 transition-colors hover:text-[#65B32E]"
+            >
+              Categories
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("hot-products")}
+              className="text-slate-200 transition-colors hover:text-[#65B32E]"
+            >
+              New Arrivals
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("deals")}
+              className="text-slate-200 transition-colors hover:text-[#65B32E]"
+            >
+              Deals
+            </button>
             <Link
               href="/#about"
-              className="text-slate-300 transition-colors hover:text-white"
+              className="text-slate-200 transition-colors hover:text-[#65B32E]"
             >
-              About Us
+              About
             </Link>
             <Link
               href="/#contact"
-              className="text-slate-300 transition-colors hover:text-white"
+              className="text-slate-200 transition-colors hover:text-[#65B32E]"
             >
-              Contact Us
+              Contact
             </Link>
           </div>
 
-          <span className="text-[11px] font-medium text-emerald-400">
-            Free COD Delivery Above PKR 5,000
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#65B32E]">
+            <Truck className="h-3.5 w-3.5" />
+            Free Shipping Above PKR 5,000
           </span>
         </div>
       </nav>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Mobile Collapsible Menu */}
       {mobileMenuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
-          <div className="relative mb-3">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <div className="border-t border-slate-200 bg-[#111111] px-4 py-4 text-white md:hidden">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="mb-3 flex items-center rounded-full bg-white p-1"
+          >
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search phones & accessories..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-900 outline-none focus:border-indigo-500"
+              className="flex-1 bg-transparent px-3 py-1.5 text-xs text-[#111111] outline-none"
             />
-          </div>
-          <nav className="flex flex-col space-y-1">
+            <button
+              type="submit"
+              aria-label="Search"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[#000000] text-white"
+            >
+              <Search className="h-3.5 w-3.5" />
+            </button>
+          </form>
+
+          <nav className="flex flex-col space-y-1 text-sm font-semibold">
             <Link
               href="/#home"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-lg px-3 py-2 hover:bg-white/10"
             >
               Home
             </Link>
-            {SUB_NAV_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => handleCategoryClick(cat)}
-                className="rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100"
-              >
-                {cat === "All" ? "All Products" : cat}
-              </button>
-            ))}
+            <button
+              type="button"
+              onClick={() => {
+                onSelectCategory("All");
+                scrollToSection("products");
+              }}
+              className="rounded-lg px-3 py-2 text-left hover:bg-white/10"
+            >
+              Shop All Products
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("categories")}
+              className="rounded-lg px-3 py-2 text-left hover:bg-white/10"
+            >
+              Categories
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("hot-products")}
+              className="rounded-lg px-3 py-2 text-left hover:bg-white/10"
+            >
+              New Arrivals
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("deals")}
+              className="rounded-lg px-3 py-2 text-left hover:bg-white/10"
+            >
+              Deals
+            </button>
             <Link
               href="/#about"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-lg px-3 py-2 hover:bg-white/10"
             >
               About Us
             </Link>
             <Link
               href="/#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-lg px-3 py-2 hover:bg-white/10"
             >
               Contact Us
             </Link>
@@ -217,7 +356,7 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenSeoDemo();
               }}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2.5 text-sm font-semibold text-indigo-700"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#65B32E] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white"
             >
               <SearchCheck className="h-4 w-4" />
               SEO Product Demo
