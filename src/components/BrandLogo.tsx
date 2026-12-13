@@ -8,7 +8,7 @@ export default function BrandLogo({ size = "md" }: BrandLogoProps) {
 
   return (
     <span
-      className={`flex ${boxClass} items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white shadow-md shadow-indigo-600/25`}
+      className={`flex ${boxClass} items-center justify-center rounded-full bg-gradient-to-br from-[#2C2420] via-[#7A3820] to-[#C05621] text-white shadow-md shadow-[#2C2420]/20`}
     >
       <svg
         viewBox="0 0 24 24"

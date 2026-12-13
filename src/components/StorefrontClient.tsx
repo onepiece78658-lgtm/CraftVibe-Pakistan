@@ -45,9 +45,9 @@ const HERO_SLIDES = [
       "PTA-approved Apple iPhone 15 Pro Max, Samsung Galaxy S24 Ultra, and Pixel 8 Pro delivered nationwide with Cash on Delivery.",
     ctaLabel: "Shop Now",
     targetCategory: "Smartphones" as ProductCategory,
-    primaryProduct: PRODUCTS[2], // iPhone 15 Pro Max
-    secondaryProduct: PRODUCTS[1], // S24 Ultra
-    accentProduct: PRODUCTS[3], // Pixel 8 Pro
+    primaryProduct: PRODUCTS[2],
+    secondaryProduct: PRODUCTS[1],
+    accentProduct: PRODUCTS[3],
   },
   {
     eyebrow: "Audio & Wearables • 2026",
@@ -56,9 +56,9 @@ const HERO_SLIDES = [
       "Original Apple AirPods Pro (2nd Gen), Sony WH-1000XM5 ANC headphones, and Apple Watch Series 9 with fast nationwide COD.",
     ctaLabel: "Explore Audio",
     targetCategory: "Audio & Earbuds" as ProductCategory,
-    primaryProduct: PRODUCTS[4], // Apple Watch S9
-    secondaryProduct: PRODUCTS[0], // AirPods Pro 2
-    accentProduct: PRODUCTS[6], // Sony WH-1000XM5
+    primaryProduct: PRODUCTS[4],
+    secondaryProduct: PRODUCTS[0],
+    accentProduct: PRODUCTS[6],
   },
 ];
 
@@ -144,9 +144,8 @@ export default function StorefrontClient() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  // Hot Products Asymmetric Bento data
   const hotSpotlight =
-    hotFilter === "New Arrivals" ? PRODUCTS[1] : PRODUCTS[4]; // Apple Watch S9 or S24 Ultra
+    hotFilter === "New Arrivals" ? PRODUCTS[1] : PRODUCTS[4];
   const hotGridFour =
     hotFilter === "Best Sellers"
       ? [PRODUCTS[0], PRODUCTS[2], PRODUCTS[6], PRODUCTS[7]]
@@ -154,7 +153,6 @@ export default function StorefrontClient() {
         ? [PRODUCTS[3], PRODUCTS[5], PRODUCTS[8], PRODUCTS[9]]
         : [PRODUCTS[0], PRODUCTS[6], PRODUCTS[7], PRODUCTS[8]];
 
-  // Trending Now / Full Catalog filter
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const filteredProducts = PRODUCTS.filter((product) => {
     const matchesCategory =
@@ -170,7 +168,7 @@ export default function StorefrontClient() {
   const activeSlide = HERO_SLIDES[heroSlide];
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#111111]">
+    <div className="flex min-h-screen flex-col bg-[#FAF8F5] text-[#2C2420]">
       <Navbar
         cartCount={cartCount}
         cartSubtotal={cartSubtotal}
@@ -184,15 +182,15 @@ export default function StorefrontClient() {
       />
 
       <main className="flex-1">
-        {/* 3. Hero Section (Amanto Split White + Diagonal #F3F4F6 + Carousel Arrows) */}
+        {/* 3. Hero Section (Warm Alabaster Left + Soft Sandstone Diagonal Right) */}
         <section
           id="home"
-          className="relative overflow-hidden border-b border-slate-200/80 bg-[#F3F4F6]"
+          className="relative overflow-hidden border-b border-[#E8E0D5] bg-[#F2ECE4]"
         >
-          {/* White left geometric backdrop */}
+          {/* Warm Alabaster left geometric backdrop */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[54%] bg-white lg:block"
+            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[54%] bg-[#FAF8F5] lg:block"
             style={{
               clipPath: "polygon(0 0, 100% 0, 78% 100%, 0 100%)",
             }}
@@ -205,7 +203,7 @@ export default function StorefrontClient() {
               setHeroSlide((s) => (s === 0 ? HERO_SLIDES.length - 1 : s - 1))
             }
             aria-label="Previous hero slide"
-            className="absolute left-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-[#111111] shadow-sm transition-colors hover:bg-[#000000] hover:text-white sm:flex"
+            className="absolute left-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#DFD6CA] bg-white/95 text-[#2C2420] shadow-sm transition-colors hover:bg-[#2C2420] hover:text-white sm:flex"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -215,23 +213,23 @@ export default function StorefrontClient() {
               setHeroSlide((s) => (s + 1) % HERO_SLIDES.length)
             }
             aria-label="Next hero slide"
-            className="absolute right-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-[#111111] shadow-sm transition-colors hover:bg-[#000000] hover:text-white sm:flex"
+            className="absolute right-3 top-1/2 z-20 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#DFD6CA] bg-white/95 text-[#2C2420] shadow-sm transition-colors hover:bg-[#2C2420] hover:text-white sm:flex"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
 
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-10 md:py-16 lg:grid-cols-12 lg:px-12">
-            {/* Left Side: Bold Dark Headline, Concise Subtitle, Black Pill CTA */}
+            {/* Left Side */}
             <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#65B32E]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#65B32E]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2F5D50]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#2F5D50]">
                 {activeSlide.eyebrow}
               </span>
 
-              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#111111] sm:text-5xl sm:leading-[1.08]">
+              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-[#2C2420] sm:text-5xl sm:leading-[1.08]">
                 {activeSlide.title}
               </h1>
 
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#666666]">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#6B5E57]">
                 {activeSlide.subtitle}
               </p>
 
@@ -241,14 +239,14 @@ export default function StorefrontClient() {
                   onClick={() =>
                     handleCategoryShowcaseClick(activeSlide.targetCategory)
                   }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#000000] px-7 py-3 text-xs font-bold uppercase tracking-widest text-white shadow-sm transition-colors hover:bg-[#65B32E]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#2C2420] px-7 py-3 text-xs font-bold uppercase tracking-widest text-white shadow-sm transition-colors hover:bg-[#C05621]"
                 >
                   {activeSlide.ctaLabel}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
                 <a
                   href="#about"
-                  className="inline-flex items-center rounded-full border border-slate-300 bg-white px-5 py-3 text-xs font-bold uppercase tracking-widest text-[#111111] transition-colors hover:border-[#111111]"
+                  className="inline-flex items-center rounded-full border border-[#D4C8B8] bg-white px-5 py-3 text-xs font-bold uppercase tracking-widest text-[#2C2420] transition-colors hover:border-[#C05621] hover:text-[#C05621]"
                 >
                   Business Model
                 </a>
@@ -264,8 +262,8 @@ export default function StorefrontClient() {
                     onClick={() => setHeroSlide(idx)}
                     className={`h-2 rounded-full transition-all ${
                       heroSlide === idx
-                        ? "w-6 bg-[#000000]"
-                        : "w-2 bg-slate-300 hover:bg-slate-400"
+                        ? "w-6 bg-[#C05621]"
+                        : "w-2 bg-[#D4C8B8] hover:bg-[#A69787]"
                     }`}
                   />
                 ))}
@@ -280,7 +278,7 @@ export default function StorefrontClient() {
                   type="button"
                   onClick={() => setActiveProduct(activeSlide.accentProduct)}
                   aria-label={`Inspect ${activeSlide.accentProduct.name}`}
-                  className="absolute right-8 top-2 h-44 w-28 rotate-[22deg] overflow-hidden rounded-[1.4rem] border-[5px] border-[#111111] bg-[#111111] shadow-2xl transition-transform hover:scale-105 sm:right-16 sm:h-52 sm:w-32"
+                  className="absolute right-8 top-2 h-44 w-28 rotate-[22deg] overflow-hidden rounded-[1.4rem] border-[5px] border-[#2C2420] bg-[#2C2420] shadow-2xl transition-transform hover:scale-105 sm:right-16 sm:h-52 sm:w-32"
                 >
                   <Image
                     src={activeSlide.accentProduct.image}
@@ -296,7 +294,7 @@ export default function StorefrontClient() {
                   type="button"
                   onClick={() => setActiveProduct(activeSlide.primaryProduct)}
                   aria-label={`Inspect ${activeSlide.primaryProduct.name}`}
-                  className="relative z-10 h-60 w-40 -translate-x-4 translate-y-3 -rotate-[16deg] overflow-hidden rounded-[2rem] border-[7px] border-[#111111] bg-[#111111] shadow-[0_25px_50px_-12px_rgba(17,17,17,0.4)] transition-transform hover:scale-105 sm:h-72 sm:w-48"
+                  className="relative z-10 h-60 w-40 -translate-x-4 translate-y-3 -rotate-[16deg] overflow-hidden rounded-[2rem] border-[7px] border-[#2C2420] bg-[#2C2420] shadow-[0_25px_50px_-12px_rgba(44,36,32,0.4)] transition-transform hover:scale-105 sm:h-72 sm:w-48"
                 >
                   <Image
                     src={activeSlide.primaryProduct.image}
@@ -313,7 +311,7 @@ export default function StorefrontClient() {
                   type="button"
                   onClick={() => setActiveProduct(activeSlide.secondaryProduct)}
                   aria-label={`Inspect ${activeSlide.secondaryProduct.name}`}
-                  className="absolute -right-1 bottom-4 h-48 w-32 rotate-[15deg] overflow-hidden rounded-[1.6rem] border-[6px] border-white bg-white shadow-xl transition-transform hover:scale-105 sm:right-0 sm:h-56 sm:w-36"
+                  className="absolute -right-1 bottom-4 h-48 w-32 rotate-[15deg] overflow-hidden rounded-[1.6rem] border-[6px] border-[#FAF8F5] bg-[#FAF8F5] shadow-xl transition-transform hover:scale-105 sm:right-0 sm:h-56 sm:w-36"
                 >
                   <Image
                     src={activeSlide.secondaryProduct.image}
@@ -328,8 +326,8 @@ export default function StorefrontClient() {
           </div>
         </section>
 
-        {/* 4. Quick Category Strip (4-Column Grid Directly Beneath Hero) */}
-        <section id="categories" className="bg-white py-10">
+        {/* 4. Quick Category Strip */}
+        <section id="categories" className="bg-[#FAF8F5] py-10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {CATEGORY_SHOWCASE.map((item) => (
@@ -337,9 +335,9 @@ export default function StorefrontClient() {
                   key={item.category}
                   type="button"
                   onClick={() => handleCategoryShowcaseClick(item.category)}
-                  className="group flex flex-col items-center rounded-2xl border border-slate-200/80 bg-white p-5 text-center shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#111111] hover:shadow-md"
+                  className="group flex flex-col items-center rounded-2xl border border-[#E8E0D5] bg-white p-5 text-center shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#C05621] hover:shadow-md"
                 >
-                  <div className="relative h-20 w-20 overflow-hidden rounded-2xl bg-[#F4F5F7]">
+                  <div className="relative h-20 w-20 overflow-hidden rounded-2xl bg-[#F2ECE4]">
                     <Image
                       src={item.image}
                       alt={item.category}
@@ -348,10 +346,10 @@ export default function StorefrontClient() {
                       className="object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
-                  <h2 className="mt-3.5 text-sm font-bold text-[#111111]">
+                  <h2 className="mt-3.5 text-sm font-bold text-[#2C2420] group-hover:text-[#C05621]">
                     {item.category}
                   </h2>
-                  <p className="mt-0.5 text-[11px] text-[#666666]">
+                  <p className="mt-0.5 text-[11px] text-[#6B5E57]">
                     {item.subtitle}
                   </p>
                 </button>
@@ -361,14 +359,13 @@ export default function StorefrontClient() {
         </section>
 
         {/* 5. Featured Products Asymmetric Bento Grid ("HOT PRODUCTS") */}
-        <section id="hot-products" className="bg-white py-12">
+        <section id="hot-products" className="bg-[#FAF8F5] py-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            {/* Centered Header + Filter Tabs */}
             <div className="text-center">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#65B32E]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C05621]">
                 Featured Electronics
               </span>
-              <h2 className="mt-1.5 text-2xl font-extrabold uppercase tracking-tight text-[#111111] sm:text-3xl">
+              <h2 className="mt-1.5 text-2xl font-extrabold uppercase tracking-tight text-[#2C2420] sm:text-3xl">
                 Hot Products
               </h2>
 
@@ -381,8 +378,8 @@ export default function StorefrontClient() {
                       onClick={() => setHotFilter(tab)}
                       className={`rounded-full px-5 py-1.5 text-xs font-bold transition-colors ${
                         hotFilter === tab
-                          ? "bg-[#000000] text-white"
-                          : "bg-[#F4F5F7] text-[#666666] hover:text-[#111111]"
+                          ? "bg-[#2C2420] text-white"
+                          : "bg-[#F2ECE4] text-[#6B5E57] hover:text-[#2C2420]"
                       }`}
                     >
                       {tab}
@@ -392,21 +389,20 @@ export default function StorefrontClient() {
               </div>
             </div>
 
-            {/* Asymmetric Grid: Left Tall Spotlight Card (2 rows) + Right 2x2 Grid */}
+            {/* Asymmetric Grid: Left Tall Spotlight Card + Right 2x2 Grid */}
             <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12">
-              {/* Left Tall Spotlight Card */}
-              <div className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F4F5F7] p-6 lg:col-span-5">
+              <div className="flex flex-col overflow-hidden rounded-2xl border border-[#E8E0D5] bg-[#F2ECE4] p-6 lg:col-span-5">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-[#65B32E] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                  <span className="rounded-full bg-[#2F5D50] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                     Featured Pick
                   </span>
-                  <div className="flex items-center gap-1 text-amber-500">
-                    <Star className="h-3.5 w-3.5 fill-amber-400" />
-                    <Star className="h-3.5 w-3.5 fill-amber-400" />
-                    <Star className="h-3.5 w-3.5 fill-amber-400" />
-                    <Star className="h-3.5 w-3.5 fill-amber-400" />
-                    <Star className="h-3.5 w-3.5 fill-amber-400" />
-                    <span className="ml-1 text-xs font-bold text-[#111111]">
+                  <div className="flex items-center gap-1 text-[#C05621]">
+                    <Star className="h-3.5 w-3.5 fill-[#C05621]" />
+                    <Star className="h-3.5 w-3.5 fill-[#C05621]" />
+                    <Star className="h-3.5 w-3.5 fill-[#C05621]" />
+                    <Star className="h-3.5 w-3.5 fill-[#C05621]" />
+                    <Star className="h-3.5 w-3.5 fill-[#C05621]" />
+                    <span className="ml-1 text-xs font-bold text-[#2C2420]">
                       4.9
                     </span>
                   </div>
@@ -427,30 +423,30 @@ export default function StorefrontClient() {
                 </button>
 
                 <div className="mt-auto text-center">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#666666]">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#C05621]">
                     {hotSpotlight.category}
                   </p>
                   <h3
                     onClick={() => setActiveProduct(hotSpotlight)}
-                    className="mt-1.5 cursor-pointer text-lg font-extrabold text-[#111111] hover:text-[#65B32E]"
+                    className="mt-1.5 cursor-pointer text-lg font-extrabold text-[#2C2420] hover:text-[#C05621]"
                   >
                     {hotSpotlight.name}
                   </h3>
-                  <p className="mt-2 text-xl font-extrabold tabular-nums text-[#111111]">
+                  <p className="mt-2 text-xl font-extrabold tabular-nums text-[#2C2420]">
                     {formatPKR(hotSpotlight.price)}
                   </p>
                   <div className="mt-4 flex items-center justify-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => setActiveProduct(hotSpotlight)}
-                      className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#111111] transition-colors hover:border-[#111111]"
+                      className="rounded-full border border-[#D4C8B8] bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#2C2420] transition-colors hover:border-[#2C2420]"
                     >
                       Quick View
                     </button>
                     <button
                       type="button"
                       onClick={() => handleAddToCart(hotSpotlight, 1, false)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#65B32E]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#2C2420] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#C05621]"
                     >
                       <ShoppingBag className="h-3.5 w-3.5" />
                       Quick Add
@@ -459,7 +455,6 @@ export default function StorefrontClient() {
                 </div>
               </div>
 
-              {/* Right 2x2 Product Grid */}
               <div className="grid grid-cols-2 gap-4 lg:col-span-7">
                 {hotGridFour.map((product) => (
                   <ProductCard
@@ -475,26 +470,25 @@ export default function StorefrontClient() {
         </section>
 
         {/* 6. Secondary 2-Column Promo Banners */}
-        <section id="deals" className="bg-white py-10">
+        <section id="deals" className="bg-[#FAF8F5] py-10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {/* Promo Banner 1 */}
-              <div className="flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#F4F5F7] p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-[#E8E0D5] bg-[#F2ECE4] p-6 sm:p-8">
                 <div>
-                  <span className="inline-block rounded-full bg-[#65B32E] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  <span className="inline-block rounded-full bg-[#2F5D50] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                     PTA Approved
                   </span>
-                  <h3 className="mt-3 text-xl font-extrabold text-[#111111] sm:text-2xl">
+                  <h3 className="mt-3 text-xl font-extrabold text-[#2C2420] sm:text-2xl">
                     Flagship Smartphones
                   </h3>
-                  <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#666666]">
+                  <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#6B5E57]">
                     Factory-unlocked iPhone 15 Pro Max, S24 Ultra &amp; Pixel 8
                     Pro with insured delivery.
                   </p>
                   <button
                     type="button"
                     onClick={() => handleCategoryShowcaseClick("Smartphones")}
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111111] underline-offset-4 hover:text-[#65B32E] hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C05621] underline-offset-4 hover:underline"
                   >
                     Explore Collection
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -511,16 +505,15 @@ export default function StorefrontClient() {
                 </div>
               </div>
 
-              {/* Promo Banner 2 */}
-              <div className="flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#EEF6EA] p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-4 overflow-hidden rounded-2xl border border-[#D7E2DC] bg-[#E8EFEA] p-6 sm:p-8">
                 <div>
-                  <span className="inline-block rounded-full bg-[#111111] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  <span className="inline-block rounded-full bg-[#2C2420] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                     Fast Charging
                   </span>
-                  <h3 className="mt-3 text-xl font-extrabold text-[#111111] sm:text-2xl">
+                  <h3 className="mt-3 text-xl font-extrabold text-[#2C2420] sm:text-2xl">
                     MagSafe &amp; GaN Power
                   </h3>
-                  <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#666666]">
+                  <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#52605A]">
                     Genuine Anker 140W power banks, Apple 20W MagSafe bundles
                     &amp; Spigen cases.
                   </p>
@@ -529,7 +522,7 @@ export default function StorefrontClient() {
                     onClick={() =>
                       handleCategoryShowcaseClick("Chargers & Accessories")
                     }
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#111111] underline-offset-4 hover:text-[#65B32E] hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2F5D50] underline-offset-4 hover:underline"
                   >
                     Explore Collection
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -550,14 +543,14 @@ export default function StorefrontClient() {
         </section>
 
         {/* 4-Column "TRENDING NOW" Full Product Grid */}
-        <section id="products" className="bg-white py-14">
+        <section id="products" className="bg-[#FAF8F5] py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 md:flex-row md:items-end">
+            <div className="flex flex-col justify-between gap-4 border-b border-[#E8E0D5] pb-5 md:flex-row md:items-end">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#65B32E]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C05621]">
                   Complete Catalog
                 </span>
-                <h2 className="mt-1 text-2xl font-extrabold uppercase tracking-tight text-[#111111] sm:text-3xl">
+                <h2 className="mt-1 text-2xl font-extrabold uppercase tracking-tight text-[#2C2420] sm:text-3xl">
                   Trending Now
                 </h2>
               </div>
@@ -578,8 +571,8 @@ export default function StorefrontClient() {
                       onClick={() => setSelectedCategory(category)}
                       className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
                         isActive
-                          ? "bg-[#000000] text-white"
-                          : "bg-[#F4F5F7] text-[#666666] hover:text-[#111111]"
+                          ? "bg-[#2C2420] text-white"
+                          : "bg-[#F2ECE4] text-[#6B5E57] hover:text-[#2C2420]"
                       }`}
                     >
                       {category}
@@ -590,15 +583,18 @@ export default function StorefrontClient() {
             </div>
 
             {searchQuery.trim() !== "" && (
-              <div className="mt-4 flex items-center justify-between rounded-xl bg-[#F4F5F7] px-4 py-2.5 text-xs text-[#666666]">
+              <div className="mt-4 flex items-center justify-between rounded-xl bg-[#F2ECE4] px-4 py-2.5 text-xs text-[#6B5E57]">
                 <span>
-                  Showing <strong className="text-[#111111]">{filteredProducts.length}</strong>{" "}
+                  Showing{" "}
+                  <strong className="text-[#2C2420]">
+                    {filteredProducts.length}
+                  </strong>{" "}
                   result(s) for &ldquo;{searchQuery}&rdquo;
                 </span>
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="font-bold text-[#111111] hover:underline"
+                  className="font-bold text-[#C05621] hover:underline"
                 >
                   Clear search
                 </button>
@@ -606,8 +602,8 @@ export default function StorefrontClient() {
             )}
 
             {filteredProducts.length === 0 ? (
-              <div className="mt-10 rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-                <p className="text-sm font-semibold text-[#111111]">
+              <div className="mt-10 rounded-2xl border border-dashed border-[#D4C8B8] p-12 text-center">
+                <p className="text-sm font-semibold text-[#2C2420]">
                   No products matched your filter.
                 </p>
                 <button
@@ -616,7 +612,7 @@ export default function StorefrontClient() {
                     setSelectedCategory("All");
                     setSearchQuery("");
                   }}
-                  className="mt-3 rounded-full bg-[#000000] px-5 py-2 text-xs font-bold text-white"
+                  className="mt-3 rounded-full bg-[#2C2420] px-5 py-2 text-xs font-bold text-white hover:bg-[#C05621]"
                 >
                   Reset Filters
                 </button>
@@ -635,24 +631,24 @@ export default function StorefrontClient() {
             )}
 
             {/* Flagship SEO Product Spotlight */}
-            <div className="mt-14 overflow-hidden rounded-3xl bg-[#111111] text-white shadow-xl">
+            <div className="mt-14 overflow-hidden rounded-3xl bg-[#2C2420] text-[#FAF8F5] shadow-xl">
               <div className="grid grid-cols-1 items-center gap-8 p-6 sm:p-10 lg:grid-cols-12">
                 <div className="lg:col-span-7">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#65B32E]/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#65B32E]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2F5D50] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
                     <Headphones className="h-3.5 w-3.5" />
                     Flagship SEO Product Showcase
                   </span>
                   <h3 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
                     {flagshipSeoProduct.name}
                   </h3>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#DFD6CA]">
                     {flagshipSeoProduct.fullDescription}
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
                       onClick={() => setActiveProduct(flagshipSeoProduct)}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#65B32E] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#C05621] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
                     >
                       <SearchCheck className="h-4 w-4" />
                       Inspect SEO &amp; Specs
@@ -662,14 +658,14 @@ export default function StorefrontClient() {
                       onClick={() =>
                         handleAddToCart(flagshipSeoProduct, 1, true)
                       }
-                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-white/20"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-white/20"
                     >
                       <ShoppingBag className="h-4 w-4" />
                       Buy Now — {formatPKR(flagshipSeoProduct.price)}
                     </button>
                     <Link
                       href={`/products/${flagshipSeoProduct.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 transition-colors hover:text-white"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E89C76] transition-colors hover:text-white"
                     >
                       Open Live SEO Page
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -677,7 +673,7 @@ export default function StorefrontClient() {
                   </div>
                 </div>
 
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-slate-800 lg:col-span-5">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-[#3A2F2A] lg:col-span-5">
                   <Image
                     src={flagshipSeoProduct.image}
                     alt={flagshipSeoProduct.name}
@@ -694,17 +690,17 @@ export default function StorefrontClient() {
         {/* About Us & MGT-513 Business Model Section */}
         <section
           id="about"
-          className="border-t border-slate-200 bg-[#F4F5F7] py-16"
+          className="border-t border-[#E8E0D5] bg-[#F2ECE4] py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#65B32E]">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#C05621]">
                 About Craft Vibe Pakistan
               </span>
-              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
+              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#2C2420] sm:text-3xl">
                 Authentic Mobile Tech &amp; B2C E-Commerce Model
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#666666]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#6B5E57]">
                 Developed for MGT-513 (University of Gujrat, Fall 2026) to solve
                 the lack of verified PTA-approved smartphones and genuine mobile
                 accessories at transparent PKR prices.
@@ -712,66 +708,66 @@ export default function StorefrontClient() {
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#111111]">
+              <div className="rounded-2xl border border-[#E8E0D5] bg-white p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2ECE4] text-[#C05621]">
                   <Target className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#111111]">
+                <h3 className="mt-4 text-base font-bold text-[#2C2420]">
                   Our Purpose
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#666666]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#6B5E57]">
                   Eliminating counterfeit chargers, unverified phones, and
                   hidden markups for Pakistani students, creators, and mobile
                   professionals.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#111111]">
+              <div className="rounded-2xl border border-[#E8E0D5] bg-white p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2ECE4] text-[#C05621]">
                   <Store className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#111111]">
+                <h3 className="mt-4 text-base font-bold text-[#2C2420]">
                   B2C Direct Model
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#666666]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#6B5E57]">
                   Direct-to-consumer retail selling verified electronics from
                   Craft Vibe PK to individual buyers with flat PKR 250 shipping
                   below PKR 5,000.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F5F7] text-[#111111]">
+              <div className="rounded-2xl border border-[#E8E0D5] bg-white p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F2ECE4] text-[#2F5D50]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#111111]">
+                <h3 className="mt-4 text-base font-bold text-[#2C2420]">
                   Local Payments &amp; COD
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#666666]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#6B5E57]">
                   Supports Cash on Delivery (COD), JazzCash, Easypaisa, and Bank
                   Transfer with 2–4 working day nationwide courier delivery.
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 gap-5 rounded-2xl border border-slate-200/80 bg-white p-6 lg:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-5 rounded-2xl border border-[#E8E0D5] bg-white p-6 lg:grid-cols-2">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111111]">
-                  <Users className="h-4 w-4 text-[#65B32E]" />
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2C2420]">
+                  <Users className="h-4 w-4 text-[#2F5D50]" />
                   Component 1 • Target Customers
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#666666]">
+                <p className="mt-2 text-sm leading-relaxed text-[#6B5E57]">
                   Pakistani smartphone buyers, university students (ages
                   18–30), and remote professionals in Gujrat, Lahore,
                   Islamabad, and Karachi seeking PTA-approved devices and
                   genuine fast-charging accessories.
                 </p>
               </div>
-              <div className="border-t border-slate-100 pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#111111]">
+              <div className="border-t border-[#E8E0D5] pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#2C2420]">
                   Component 2 • Revenue &amp; Fulfillment
                 </span>
-                <p className="mt-2 text-sm leading-relaxed text-[#666666]">
+                <p className="mt-2 text-sm leading-relaxed text-[#6B5E57]">
                   Revenue is generated from direct retail product margins.
                   Customers place orders via the online cart and pay via COD,
                   JazzCash/Easypaisa, or Bank Transfer.
@@ -782,43 +778,46 @@ export default function StorefrontClient() {
         </section>
 
         {/* Contact Us Section */}
-        <section id="contact" className="border-t border-slate-200 bg-white py-16">
+        <section
+          id="contact"
+          className="border-t border-[#E8E0D5] bg-[#FAF8F5] py-16"
+        >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#65B32E]">
+                <span className="text-xs font-bold uppercase tracking-widest text-[#C05621]">
                   Contact Us
                 </span>
-                <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#111111] sm:text-3xl">
+                <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#2C2420] sm:text-3xl">
                   Craft Vibe Pakistan Support
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#666666]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#6B5E57]">
                   Questions about PTA status, warranty coverage, or bulk student
                   accessories? Reach out to our team.
                 </p>
 
                 <div className="mt-6 space-y-3">
-                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F4F5F7] p-3.5">
-                    <Mail className="h-4 w-4 text-[#111111]" />
-                    <span className="text-sm font-medium text-[#111111]">
+                  <div className="flex items-center gap-3 rounded-xl border border-[#E8E0D5] bg-[#F2ECE4] p-3.5">
+                    <Mail className="h-4 w-4 text-[#C05621]" />
+                    <span className="text-sm font-medium text-[#2C2420]">
                       support@craftvibe.pk
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F4F5F7] p-3.5">
-                    <Phone className="h-4 w-4 text-[#111111]" />
-                    <span className="text-sm font-medium text-[#111111]">
+                  <div className="flex items-center gap-3 rounded-xl border border-[#E8E0D5] bg-[#F2ECE4] p-3.5">
+                    <Phone className="h-4 w-4 text-[#C05621]" />
+                    <span className="text-sm font-medium text-[#2C2420]">
                       +92 300 1234567
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F4F5F7] p-3.5">
-                    <MapPin className="h-4 w-4 text-[#111111]" />
-                    <span className="text-sm font-medium text-[#111111]">
+                  <div className="flex items-center gap-3 rounded-xl border border-[#E8E0D5] bg-[#F2ECE4] p-3.5">
+                    <MapPin className="h-4 w-4 text-[#C05621]" />
+                    <span className="text-sm font-medium text-[#2C2420]">
                       Gujrat / Lahore, Pakistan
                     </span>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F4F5F7] p-3.5">
-                    <Clock className="h-4 w-4 text-[#111111]" />
-                    <span className="text-sm font-medium text-[#111111]">
+                  <div className="flex items-center gap-3 rounded-xl border border-[#E8E0D5] bg-[#F2ECE4] p-3.5">
+                    <Clock className="h-4 w-4 text-[#C05621]" />
+                    <span className="text-sm font-medium text-[#2C2420]">
                       Mon–Sat, 9:00 AM – 6:00 PM
                     </span>
                   </div>
@@ -833,8 +832,8 @@ export default function StorefrontClient() {
         </section>
       </main>
 
-      {/* Jet-Black Footer */}
-      <footer className="bg-[#111111] text-slate-300">
+      {/* Deep Espresso Footer */}
+      <footer className="bg-[#2C2420] text-[#E8E0D5]">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
@@ -843,30 +842,30 @@ export default function StorefrontClient() {
                 <p className="text-sm font-bold text-white">
                   Craft Vibe Pakistan
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#C7BBB0]">
                   MGT-513 E-Commerce Project • University of Gujrat (Ms. Hina
                   Durrani)
                 </p>
               </div>
             </div>
 
-            <nav className="flex flex-wrap items-center gap-6 text-xs font-semibold uppercase tracking-wider text-slate-300">
-              <Link href="/#home" className="hover:text-[#65B32E]">
+            <nav className="flex flex-wrap items-center gap-6 text-xs font-semibold uppercase tracking-wider text-[#E8E0D5]">
+              <Link href="/#home" className="hover:text-[#E89C76]">
                 Home
               </Link>
-              <Link href="/#products" className="hover:text-[#65B32E]">
+              <Link href="/#products" className="hover:text-[#E89C76]">
                 Shop
               </Link>
-              <Link href="/#about" className="hover:text-[#65B32E]">
+              <Link href="/#about" className="hover:text-[#E89C76]">
                 About
               </Link>
               <Link
                 href={`/products/${flagshipSeoProduct.slug}`}
-                className="hover:text-[#65B32E]"
+                className="hover:text-[#E89C76]"
               >
                 SEO Page
               </Link>
-              <Link href="/#contact" className="hover:text-[#65B32E]">
+              <Link href="/#contact" className="hover:text-[#E89C76]">
                 Contact
               </Link>
             </nav>
@@ -876,8 +875,8 @@ export default function StorefrontClient() {
 
       {/* Floating Toast */}
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full border border-slate-800 bg-[#111111]/95 px-4 py-2.5 text-xs font-medium text-white shadow-2xl backdrop-blur-md">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#65B32E]" />
+        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-3 rounded-full border border-[#3E332D] bg-[#2C2420]/95 px-4 py-2.5 text-xs font-medium text-white shadow-2xl backdrop-blur-md">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2F5D50]" />
           <span className="max-w-[220px] truncate">{toastMessage}</span>
           <button
             type="button"
@@ -885,7 +884,7 @@ export default function StorefrontClient() {
               setToastMessage(null);
               setIsCartOpen(true);
             }}
-            className="rounded-full bg-[#65B32E] px-3 py-1 text-[11px] font-bold text-white"
+            className="rounded-full bg-[#C05621] px-3 py-1 text-[11px] font-bold text-white"
           >
             View Cart
           </button>

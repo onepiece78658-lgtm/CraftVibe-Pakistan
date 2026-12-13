@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#111111] selection:bg-[#65B32E]/20 selection:text-[#111111]">
+      <body className="min-h-full flex flex-col bg-[#FAF8F5] text-[#2C2420] selection:bg-[#C05621]/20 selection:text-[#2C2420]">
         {children}
       </body>
     </html>

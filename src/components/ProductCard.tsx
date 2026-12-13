@@ -31,9 +31,9 @@ export default function ProductCard({
       : "NEW";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8E0D5] bg-white transition-all duration-200 hover:-translate-y-1 hover:border-[#C05621]/50 hover:shadow-lg">
       {/* Studio Image Container with Hover-Reveal Actions */}
-      <div className="relative aspect-square w-full overflow-hidden bg-[#F4F5F7]">
+      <div className="relative aspect-square w-full overflow-hidden bg-[#F2ECE4]">
         <button
           type="button"
           onClick={() => onViewDetails(product)}
@@ -49,8 +49,8 @@ export default function ProductCard({
           />
         </button>
 
-        {/* Minimal Vibrant Green Badge */}
-        <span className="absolute left-3 top-3 rounded-full bg-[#65B32E] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+        {/* Muted Forest / Sage Green Badge */}
+        <span className="absolute left-3 top-3 rounded-full bg-[#2F5D50] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
           {badgeText}
         </span>
 
@@ -60,7 +60,7 @@ export default function ProductCard({
             type="button"
             onClick={() => onViewDetails(product)}
             aria-label={`Quick view ${product.name}`}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#111111] shadow-md transition-colors hover:bg-[#000000] hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FAF8F5] text-[#2C2420] shadow-md transition-colors hover:bg-[#2C2420] hover:text-white"
           >
             <Eye className="h-4 w-4" />
           </button>
@@ -68,7 +68,7 @@ export default function ProductCard({
             type="button"
             onClick={handleAdd}
             aria-label={`Add ${product.name} to cart`}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#000000] text-white shadow-md transition-colors hover:bg-[#65B32E]"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2C2420] text-white shadow-md transition-colors hover:bg-[#C05621]"
           >
             {justAdded ? (
               <Check className="h-4 w-4" />
@@ -81,23 +81,23 @@ export default function ProductCard({
 
       {/* Centered/Clean Product Metadata */}
       <div className="flex flex-1 flex-col p-4 text-center">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#666666]">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#C05621]">
           {product.category}
         </span>
 
         <h3
           onClick={() => onViewDetails(product)}
-          className="mt-1.5 cursor-pointer text-sm font-bold leading-snug text-[#111111] transition-colors group-hover:text-[#65B32E] line-clamp-2"
+          className="mt-1.5 cursor-pointer text-sm font-bold leading-snug text-[#2C2420] transition-colors group-hover:text-[#C05621] line-clamp-2"
         >
           {product.name}
         </h3>
 
         <div className="mt-2.5 flex items-baseline justify-center gap-2">
-          <span className="text-sm font-extrabold tabular-nums text-[#111111]">
+          <span className="text-sm font-extrabold tabular-nums text-[#2C2420]">
             {formatPKR(product.price)}
           </span>
           {product.originalPrice && (
-            <span className="text-xs tabular-nums text-[#666666] line-through">
+            <span className="text-xs tabular-nums text-[#8A7C73] line-through">
               {formatPKR(product.originalPrice)}
             </span>
           )}
@@ -108,7 +108,7 @@ export default function ProductCard({
           <button
             type="button"
             onClick={() => onViewDetails(product)}
-            className="rounded-full border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-[#666666] transition-colors hover:border-[#111111] hover:text-[#111111]"
+            className="rounded-full border border-[#DFD6CA] px-3 py-1.5 text-[11px] font-semibold text-[#6B5E57] transition-colors hover:border-[#2C2420] hover:text-[#2C2420]"
           >
             Details
           </button>
@@ -117,8 +117,8 @@ export default function ProductCard({
             onClick={handleAdd}
             className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-white transition-colors ${
               justAdded
-                ? "bg-[#65B32E]"
-                : "bg-[#000000] hover:bg-[#65B32E]"
+                ? "bg-[#2F5D50]"
+                : "bg-[#2C2420] hover:bg-[#C05621]"
             }`}
           >
             {justAdded ? (
